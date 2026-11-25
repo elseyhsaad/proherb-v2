@@ -28,6 +28,9 @@ const ui = computed(() => ({
  eyebrow:'PROHERB / PRODUCT COLLECTION', a:'Explore Wellness.', b:'Discover Possibilities.', intro:'Explore our diverse portfolio by wellness category, product line, or brand.', all:'All Products', browse:'Browse Categories', search:'Search products or brands...', brands:'All brands', sort:'Sort', featured:'Featured', az:'Name A–Z', za:'Name Z–A', results:'products', details:'View Product', inquire:'Request a Quote', clear:'Clear filters', empty:'No products in this selection yet.', emptySub:'Try a different category or browse the full collection.', filter:'Categories', note:'Category placement is for catalog navigation only; it does not establish medical indications or treatment claims.', new:'More products coming soon'
 }))
 const productTypes = [
+  { id: 'ointments', en: 'Ointments', ar: 'مراهم', tr: 'Merhemler' },
+{ id: 'drinks', en: 'Drinks', ar: 'مشروبات', tr: 'İçecekler' },
+{ id: 'fragrances', en: 'Fragrances', ar: 'عطور', tr: 'Parfümler' },
   { id: 'capsules', en: 'Capsules', ar: 'كبسولات', tr: 'Kapsüller' },
   { id: 'tablets', en: 'Tablets', ar: 'حبوب', tr: 'Tabletler' },
   { id: 'gummies', en: 'Gummies', ar: 'غاميز', tr: 'Gummies' },
@@ -53,41 +56,49 @@ const productTypes = [
 ]
 
 
+
 const productTypeIds = {
+  honey: [70,71,72,73,74,75,47],
 
-honey: [70, 71, 72, 73, 74, 75,47],
-capsules: [
-  1,2,3,17,23,33,43,44,46,52,53,
-  55,56,57,60,61,66,68
-],
+  capsules: [
+    1,2,3,17,23,33,43,44,46,52,53,
+    55,56,57,60,61,66,68,
+    80,84,90,91
+  ],
 
-  tablets: [4,13,15,16,21,39],
+  tablets: [4,13,15,16,21,39,81,82],
 
-  gummies: [25,26,27,28,29,30,40,41],
+  gummies: [25,26,27,28,29,30,40,41,87],
 
   syrups: [5,6,7,8,9,10,11,12],
 
-  serums: [24],
+  serums: [24,77],
 
-  'oils-drops': [18,37],
+  'oils-drops': [18,37,83],
 
-  sprays: [48,51,65],
+  sprays: [48,51,65,79],
 
-  'creams-gels': [45,50],
+  'creams-gels': [45,50,85],
 
   powders: [22,62],
 
-  effervescent: [14],
+  effervescent: [14,86,89],
 
-  liquids: [19,20,31,58],
+  liquids: [19,20,31,58,88],
 
   'personal-care': [42,49],
 
   lozenges: [54,63,67,69],
 
-  lotions: [64],
+  lotions: [64,78],
 
-  other: [47]
+  ointments: [76],
+
+  drinks: [92],
+
+  fragrances: [93],
+
+  other: []
 }
 
 

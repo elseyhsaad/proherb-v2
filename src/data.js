@@ -247,7 +247,172 @@ const additionalEntries = [
   specification: 'Honey with Chamomile · 200 g',
   color: '#e9aa32',
   productType: 'honey'
+},
+
+
+{
+  id: 76,
+  name: 'Pro Vix Vapo Rub',
+  brand: 'Pro Vicks',
+  category: 'Personal Care',
+  specification: 'Menthol, Camphor & Eucalyptus Oil · 100 g',
+  color: '#1762a4',
+  productType: 'ointments'
+},
+{
+  id: 77,
+  name: 'Pro Hair Serum Gold',
+  brand: 'PROHERB',
+  category: 'Beauty & Care',
+  specification: 'Intensive Nourishing Hair Serum · 50 ml',
+  color: '#c9a238',
+  productType: 'serums'
+},
+{
+  id: 78,
+  name: 'Pro Calamine Lotion 15%',
+  brand: 'PROHERB',
+  category: 'Personal Care',
+  specification: 'Calamine Soothing Lotion 15% · 500 ml',
+  color: '#27b8ae',
+  productType: 'lotions'
+},
+{
+  id: 79,
+  name: 'Pro DEET 30%',
+  brand: 'PROHERB',
+  category: 'Personal Care',
+  specification: 'Mosquito Repellent Spray · 50 ml',
+  color: '#26bda2',
+  productType: 'sprays'
+},
+{
+  id: 80,
+  name: 'Fertipro — Box',
+  brand: 'PROHERB',
+  category: 'Specialized Wellness',
+  specification: 'Dietary Supplement · 30 Capsules',
+  color: '#d73547',
+  productType: 'capsules'
+},
+{
+  id: 81,
+  name: 'Pro Glutathione + Vitamin C Tablets',
+  brand: 'PROHERB',
+  category: 'Beauty & Care',
+  specification: 'L-Glutathione & Vitamin C · 60 Tablets',
+  color: '#209dc7',
+  productType: 'tablets'
+},
+{
+  id: 82,
+  name: 'Pro Glutathione — Pink Box',
+  brand: 'PROHERB',
+  category: 'Beauty & Care',
+  specification: 'L-Glutathione & Vitamin C · 30 Tablets',
+  color: '#e14a96',
+  productType: 'tablets'
+},
+{
+  id: 83,
+  name: 'Pro Coconut Oil',
+  brand: 'PROHERB',
+  category: 'Herbal Oils',
+  specification: 'Coconut Oil · 30 ml',
+  color: '#b88638',
+  productType: 'oils-drops'
+},
+{
+  id: 84,
+  name: 'Pro Castor Oil Soft Gel',
+  brand: 'PROHERB',
+  category: 'Herbal Oils',
+  specification: 'Castor Oil · 40 Softgels',
+  color: '#779b30',
+  productType: 'capsules'
+},
+{
+  id: 85,
+  name: 'Pro Chlorhexidine Digluconate Gel 2%',
+  brand: 'PROHERB',
+  category: 'Personal Care',
+  specification: 'Chlorhexidine Digluconate Gel 2% · 20 g',
+  color: '#7278d6',
+  productType: 'creams-gels'
+},
+{
+  id: 86,
+  name: 'Paradin C',
+  brand: 'PROHERB',
+  category: 'Specialized Wellness',
+  specification: '20 Effervescent Tablets',
+  color: '#22a7d4',
+  productType: 'effervescent'
+},
+{
+  id: 87,
+  name: 'Pro Collagen Gummies',
+  brand: 'PROHERB',
+  category: 'Beauty & Care',
+  specification: 'Collagen, Vitamins & Biotin · 60 Gummies',
+  color: '#df647e',
+  productType: 'gummies'
+},
+{
+  id: 88,
+  name: 'Pro Collagen Liquid',
+  brand: 'Pro Collagene',
+  category: 'Beauty & Care',
+  specification: 'Hyaluronic Acid & Vitamin E · 100 ml',
+  color: '#bd942f',
+  productType: 'liquids'
+},
+{
+  id: 89,
+  name: 'Solpa Plus',
+  brand: 'PROHERB',
+  category: 'Specialized Wellness',
+  specification: '20 Effervescent Tablets',
+  color: '#e65a27',
+  productType: 'effervescent'
+},
+{
+  id: 90,
+  name: 'Cardio Pro',
+  brand: 'PROHERB',
+  category: 'Specialized Wellness',
+  specification: 'Cardiovascular Wellness · 30 Capsules',
+  color: '#43884b',
+  productType: 'capsules'
+},
+{
+  id: 91,
+  name: 'Fertipro — Bottle',
+  brand: 'PROHERB',
+  category: 'Specialized Wellness',
+  specification: 'Dietary Supplement · 30 Capsules',
+  color: '#c93638',
+  productType: 'capsules'
+},
+{
+  id: 92,
+  name: 'Aronia Pro Energy',
+  brand: 'Pro Energy',
+  category: 'Sports & Energy',
+  specification: 'Aronia Drink · 250 ml',
+  color: '#234ab3',
+  productType: 'drinks'
+},
+{
+  id: 93,
+  name: 'Pro Soul Body Aroma',
+  brand: 'PROHERB',
+  category: 'Personal Care',
+  specification: 'Body Aroma',
+  color: '#252a32',
+  productType: 'fragrances'
 }
+
 
 ]
 
