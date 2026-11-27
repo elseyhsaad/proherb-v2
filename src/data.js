@@ -411,7 +411,342 @@ const additionalEntries = [
   specification: 'Body Aroma',
   color: '#252a32',
   productType: 'fragrances'
+},
+
+{
+  id: 94,
+  name: 'White Pro Capsules',
+  brand: 'Pro Slim',
+  category: 'Specialized Wellness',
+  specification: 'Weight Management Supplement',
+  color: '#4c9a53',
+  productType: 'capsules'
+},
+{
+  id: 95,
+  name: 'Pro D3',
+  brand: 'Pro Vit',
+  category: 'Vitamins & Minerals',
+  specification: 'Vitamin D3 Supplement',
+  color: '#286fc5',
+  productType: 'tablets'
+},
+{
+  id: 96,
+  name: 'Proneb',
+  brand: 'PROHERB',
+  category: 'Personal Care',
+  specification: 'Topical Care Product',
+  color: '#24a6b7',
+  productType: 'other'
+},
+{
+  id: 97,
+  name: 'Pro Mentholax',
+  brand: 'PROHERB',
+  category: 'Specialized Wellness',
+  specification: 'Mentholax Formula',
+  color: '#53a449',
+  productType: 'tablets'
+},
+{
+  id: 98,
+  name: 'Instant Whitening Lotion',
+  brand: 'PROHERB',
+  category: 'Beauty & Care',
+  specification: 'Skin Care Lotion',
+  color: '#cba84f',
+  productType: 'lotions'
+},
+{
+  id: 99,
+  name: 'Rosemary Oil',
+  brand: 'PROHERB',
+  category: 'Herbal Oils',
+  specification: 'Rosemary Oil',
+  color: '#b85e51',
+  productType: 'oils-drops'
+},
+{
+  id: 100,
+  name: 'Biotol Hand Gel',
+  brand: 'PROHERB',
+  category: 'Personal Care',
+  specification: 'Hand Gel',
+  color: '#5ba97e',
+  productType: 'creams-gels'
+},
+{
+  id: 101,
+  name: 'Pro Sun SPF 50+',
+  brand: 'PROHERB',
+  category: 'Beauty & Care',
+  specification: 'Sun Protection SPF 50+',
+  color: '#d9989f',
+  productType: 'sprays'
+},
+{
+  id: 102,
+  name: 'Eyelash Duo',
+  brand: 'PROHERB',
+  category: 'Beauty & Care',
+  specification: 'Eyelash Care Duo',
+  color: '#88b5bf',
+  productType: 'other'
+},
+{
+  id: 103,
+  name: 'Evening Primrose Oil',
+  brand: 'PROHERB',
+  category: 'Herbal Oils',
+  specification: 'Evening Primrose Oil',
+  color: '#294d94',
+  productType: 'capsules'
+},
+{
+  id: 104,
+  name: 'Pro Castor Oil Softgel',
+  brand: 'PROHERB',
+  category: 'Herbal Oils',
+  specification: 'Castor Oil Softgels',
+  color: '#a1a93c',
+  productType: 'capsules'
+},
+{
+  id: 105,
+  name: 'Pro Collagen 10000 mg',
+  brand: 'Pro Collagene',
+  category: 'Beauty & Care',
+  specification: 'Collagen Liquid Supplement',
+  color: '#ae7444',
+  productType: 'liquids'
+},
+{
+  id: 106,
+  name: 'Matcha with Collagen',
+  brand: 'PROHERB',
+  category: 'Beauty & Care',
+  specification: 'Matcha & Collagen',
+  color: '#60a64f',
+  productType: 'powders'
+},
+{
+  id: 107,
+  name: 'Hair Care Spray',
+  brand: 'PROHERB',
+  category: 'Beauty & Care',
+  specification: 'Hair Care Spray',
+  color: '#a38f6c',
+  productType: 'sprays'
+},
+{
+  id: 108,
+  name: 'Pro Care',
+  brand: 'PROHERB',
+  category: 'Personal Care',
+  specification: 'Personal Care Formula',
+  color: '#69b2ba',
+  productType: 'lotions'
+},
+{
+  id: 109,
+  name: 'Pro Scrub',
+  brand: 'Pro Scrub',
+  category: 'Beauty & Care',
+  specification: 'Exfoliating Skin Scrub',
+  color: '#e39b89',
+  productType: 'creams-gels'
+},
+{
+  id: 110,
+  name: 'Pro Vit B6',
+  brand: 'Pro Vit',
+  category: 'Vitamins & Minerals',
+  specification: 'Vitamin B6 Supplement',
+  color: '#217f91',
+  productType: 'tablets'
+},
+{
+  id: 111,
+  name: 'Pure Curcuma',
+  brand: 'PROHERB',
+  category: 'Herbal Oils',
+  specification: 'Curcuma Supplement',
+  color: '#e6a43b',
+  productType: 'capsules'
+},
+{
+  id: 112,
+  name: 'Pure Moringa',
+  brand: 'PROHERB',
+  category: 'Herbal Oils',
+  specification: 'Moringa Supplement',
+  color: '#69a052',
+  productType: 'capsules'
+},
+{
+  id: 113,
+  name: 'Ricinus',
+  brand: 'PROHERB',
+  category: 'Herbal Oils',
+  specification: 'Ricinus Oil · 100 ml',
+  color: '#ba5b79',
+  productType: 'oils-drops'
+},
+{
+  id: 114,
+  name: 'Strepton Vitality Fresh Up',
+  brand: 'PROHERB',
+  category: 'Specialized Wellness',
+  specification: 'Vitality Supplement',
+  color: '#c08a3d',
+  productType: 'capsules'
+},
+{
+  id: 115,
+  name: 'Omega Pro 3-6-9',
+  brand: 'PROHERB',
+  category: 'Vitamins & Minerals',
+  specification: 'Omega 3-6-9 Supplement',
+  color: '#d39d38',
+  productType: 'capsules'
+},
+{
+  id: 116,
+  name: 'Omega Pro 3-6-9 Family Syrup',
+  brand: 'PROHERB',
+  category: 'Kids & Family',
+  specification: 'Omega 3-6-9 Family Syrup',
+  color: '#2753a3',
+  productType: 'syrups'
+},
+{
+  id: 117,
+  name: 'Pro Soft Hair Inhibitor Serum',
+  brand: 'Pro Soft',
+  category: 'Beauty & Care',
+  specification: 'Hair Inhibitor Serum',
+  color: '#aa528c',
+  productType: 'serums'
+},
+{
+  id: 118,
+  name: 'Whitening Cream',
+  brand: 'PROHERB',
+  category: 'Beauty & Care',
+  specification: 'Skin Care Cream',
+  color: '#d7b69d',
+  productType: 'creams-gels'
+},
+{
+  id: 119,
+  name: 'Pro D3 Liquid',
+  brand: 'Pro Vit',
+  category: 'Vitamins & Minerals',
+  specification: 'Liquid Vitamin D3',
+  color: '#325ca9',
+  productType: 'liquids'
+},
+{
+  id: 120,
+  name: 'Procaine Extra',
+  brand: 'Pro Thera',
+  category: 'Specialized Wellness',
+  specification: 'Specialized Formula',
+  color: '#303238',
+  productType: 'other'
+},
+{
+  id: 121,
+  name: 'Anti Lice Shampoo',
+  brand: 'PROHERB',
+  category: 'Personal Care',
+  specification: 'Hair Care Shampoo',
+  color: '#ce5b92',
+  productType: 'shampoos'
+},
+{
+  id: 122,
+  name: 'No Migraine Pro',
+  brand: 'PROHERB',
+  category: 'Specialized Wellness',
+  specification: '60 Capsules',
+  color: '#1d559a',
+  productType: 'capsules'
+},
+{
+  id: 123,
+  name: 'Vitrina Hair Shampoo',
+  brand: 'PROHERB',
+  category: 'Beauty & Care',
+  specification: 'Hair Shampoo',
+  color: '#d1b78a',
+  productType: 'shampoos'
+},
+{
+  id: 124,
+  name: 'Pro Collagen Gold',
+  brand: 'Pro Collagene',
+  category: 'Beauty & Care',
+  specification: 'Collagen Supplement',
+  color: '#8052a5',
+  productType: 'capsules'
+},
+{
+  id: 125,
+  name: 'Melatopro',
+  brand: 'PROHERB',
+  category: 'Specialized Wellness',
+  specification: 'Melatonin Supplement',
+  color: '#4854a0',
+  productType: 'tablets'
+},
+{
+  id: 126,
+  name: 'Progar',
+  brand: 'PROHERB',
+  category: 'Specialized Wellness',
+  specification: 'Specialized Product',
+  color: '#397cba',
+  productType: 'other'
+},
+{
+  id: 127,
+  name: 'Infapro Drops',
+  brand: 'PROHERB',
+  category: 'Kids & Family',
+  specification: 'Drops',
+  color: '#d75c90',
+  productType: 'oils-drops'
+},
+{
+  id: 128,
+  name: 'Probiotic',
+  brand: 'PROHERB',
+  category: 'Specialized Wellness',
+  specification: 'Probiotic Supplement',
+  color: '#a87464',
+  productType: 'other'
+},
+{
+  id: 129,
+  name: 'Whitening Cream',
+  brand: 'PROHERB',
+  category: 'Beauty & Care',
+  specification: 'Skin Care Cream',
+  color: '#d7b69d',
+  productType: 'creams-gels'
+},
+{
+  id: 130,
+  name: 'Pro Collagen',
+  brand: 'Pro Collagene',
+  category: 'Beauty & Care',
+  specification: 'Collagen Supplement',
+  color: '#844ea5',
+  productType: 'capsules'
 }
+
 
 
 ]
