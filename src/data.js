@@ -433,7 +433,7 @@ const additionalEntries = [
 },
 {
   id: 96,
-  name: 'Proneb',
+  name: 'Promeb',
   brand: 'PROHERB',
   category: 'Personal Care',
   specification: 'Topical Care Product',
@@ -730,7 +730,7 @@ const additionalEntries = [
 },
 {
   id: 129,
-  name: 'Whitening Cream',
+  name: 'Moisturizing Cream',
   brand: 'PROHERB',
   category: 'Beauty & Care',
   specification: 'Skin Care Cream',
