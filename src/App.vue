@@ -7,49 +7,19 @@ import AboutLuxury from './components/AboutLuxury.vue'
 import ProductsLuxury from './components/ProductsLuxury.vue'
 import { wellnessCategories } from './wellnessCategories'
 import './products-luxury.css'
-// Medical hero slider: independent from scrolling, no WebGL or 3D.
-
-
 const asset = (path) => {
   const cleanPath = path.startsWith('/') ? path.slice(1) : path
   return import.meta.env.BASE_URL + cleanPath
 }
 
 const flagsOpen = ref(false)
-const heroSlides = [
-  { image: '/images/hero-proherb.webp', eyebrow: 'PROHERB · THE NATURAL LIFE', title: 'NUTRACEUTICAL EXCELLENCE', position: 'center center' },
-  { image: '/images/hero-laboratory.webp', eyebrow: 'RESEARCH · PRECISION · QUALITY', title: 'A SCIENCE-LED APPROACH', position: 'center center' },
-  { image: '/images/hero-botanical.webp', eyebrow: 'NATURE · WELLNESS · INNOVATION', title: 'INSPIRED BY NATURE', position: 'center center' },
-]
-
-const heroIndex = ref(0)
-const heroPaused = ref(false)
 const foundedCount = ref(0)
 const salesCount = ref(0)
 const brandCount = ref(0)
 const statsRef = ref(null)
-let heroTimer = null
 let counterFrame = null
-let firstSlideTimer = null
 let statsAnimated = false
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-function setHeroSlide(index) {
-  heroIndex.value = (index + heroSlides.length) % heroSlides.length
-  scheduleNextSlide()
-}
-function nextHeroSlide() { setHeroSlide(heroIndex.value + 1) }
-function prevHeroSlide() { setHeroSlide(heroIndex.value - 1) }
-function scheduleNextSlide(delay = 3000) {
-  if (heroTimer) window.clearTimeout(heroTimer)
-  if (reducedMotion) return
-  heroTimer = window.setTimeout(() => {
-    if (!document.hidden && !heroPaused.value && route.path === '/') {
-      heroIndex.value = (heroIndex.value + 1) % heroSlides.length
-    }
-    scheduleNextSlide(3000)
-  }, delay)
-}
-function onTabVisibility() { if (!document.hidden) scheduleNextSlide(3000) }
 function checkStatsOnScroll() {
   if (statsAnimated || route.path !== '/' || !statsRef.value) return
   // Opening the page at scrollY = 0 must never launch the animation.
@@ -69,7 +39,7 @@ function animateStats() {
   if (reducedMotion) {
     foundedCount.value = 2018
     salesCount.value = 2.5
-    brandCount.value = 20
+    brandCount.value = 26
     return
   }
   const begin = performance.now()
@@ -79,29 +49,19 @@ function animateStats() {
     const eased = 1 - Math.pow(1-p, 3)
     foundedCount.value = Math.round(2018 * eased)
     salesCount.value = Number((2.5 * eased).toFixed(1))
-    brandCount.value = Math.round(20 * eased)
+    brandCount.value = Math.round(26 * eased)
     if (p < 1) counterFrame = requestAnimationFrame(tick)
   }
   counterFrame = requestAnimationFrame(tick)
 }
 onMounted(() => {
-  document.addEventListener('visibilitychange', onTabVisibility)
-  if (!reducedMotion) {
-    firstSlideTimer = window.setTimeout(() => {
-      heroIndex.value = 1
-      scheduleNextSlide(3000)
-    }, 950)
-  }
   // Do not start counting when the home page first opens.
   // Wait for an actual downward scroll and for the stats card to come into view.
   window.addEventListener('scroll', checkStatsOnScroll, { passive: true })
 })
 onUnmounted(() => {
-  window.clearTimeout(firstSlideTimer)
-  window.clearTimeout(heroTimer)
   if (counterFrame) cancelAnimationFrame(counterFrame)
   window.removeEventListener('scroll', checkStatsOnScroll)
-  document.removeEventListener('visibilitychange', onTabVisibility)
 })
 
 const route=useRoute(),router=useRouter()
@@ -118,6 +78,12 @@ const T=computed(()=>i18n[lang.value]||i18n.en)
 const isRTL=computed(()=>lang.value==='ar')
 const featured=[32,31,14,4].map(id=>products.find(p=>p.id===id)).filter(Boolean)
 const tiles=[{title:'Vitamins & Minerals',image:13,icon:Pill,category:'Vitamins & Minerals'},{title:'Gummies',image:26,icon:HeartPulse,category:'Gummies'},{title:'Herbal Oils',image:37,icon:Droplets,category:'Herbal Oils'},{title:'Sports Nutrition',image:22,icon:Dumbbell,category:'Sports & Energy'},{title:'Kids & Syrups',image:6,icon:Baby,category:'Kids & Family'},{title:'Beauty & Personal Care',image:45,icon:Flower2,category:'Beauty & Care'}]
+// All 26 brands belong to the PROHERB family.
+const brandLogos = Array.from({ length: 26 }, (_, i) => ({
+  id: i + 1,
+  image: `/images/br${i + 1}.png`
+}))
+
 const markets=[['Gulf','GCC'],['Iraq','IQ'],['Bosnia & Herzegovina','BA'],['Lebanon','LB'],['Georgia','GE'],['Türkiye','TR']]
 const activeProduct=computed(()=>products.find(p=>p.slug===route.params.slug))
 const filtered=computed(()=>products.filter(p=>(categoryFilter.value==='All'||p.category===categoryFilter.value)&&(brandFilter.value==='All'||p.brand===brandFilter.value)&&(`${p.name} ${p.brand} ${p.category}`).toLowerCase().includes(term.value.toLowerCase())))
@@ -209,31 +175,61 @@ onMounted(()=>{document.documentElement.dir=isRTL.value?'rtl':'ltr';document.doc
   </header>
   <main>
     <template v-if="route.name==='home'">
-      <section class="hero"><div class="hero-gradient"></div><div class="hero-copy"><div class="eyebrow"><span class="gold-line"></span>{{T.eyebrow}}</div><h1>{{T.hero1}}<br/>{{T.hero2}}<br/><em>{{T.hero3}}</em></h1><p>{{T.heroCopy}}</p><div class="hero-buttons"><RouterLink to="/products" class="green-button">{{T.explore}} <ArrowRight :size="18"/></RouterLink><RouterLink to="/about" class="outline-button"><Play :size="18"/> {{T.story}}</RouterLink></div><div class="hero-scroll">{{T.scroll}} <MoveDown :size="18"/></div></div><div class="hero-art medical-hero-art" @mouseenter="heroPaused=true" @mouseleave="heroPaused=false" @focusin="heroPaused=true" @focusout="heroPaused=false">
-  <div class="medical-hero-slides" aria-label="PROHERB medical and wellness imagery">
-    <img v-for="(slide,index) in heroSlides" :key="slide.image" :src="asset(slide.image)" :alt="slide.title" :class="{active:index===heroIndex}" :style="{objectPosition:slide.position}" :aria-hidden="index!==heroIndex" :fetchpriority="index===0?'high':'auto'" />
-  </div>
-  <div class="medical-photo-shade"></div>
-  <div class="medical-photo-caption"><span class="medical-caption-line"></span><small>{{heroSlides[heroIndex].eyebrow}}</small><strong>{{heroSlides[heroIndex].title}}</strong></div>
-  <div class="medical-slide-controls" aria-label="Hero image controls">
-    <button type="button" class="medical-slide-arrow" @click="prevHeroSlide" aria-label="Previous image"><ArrowLeft :size="18"/></button>
-    <button v-for="(slide,index) in heroSlides" :key="slide.image" type="button" class="medical-slide-dot" :class="{active:index===heroIndex}" @click="setHeroSlide(index)" :aria-label="`View image ${index+1}`" :aria-pressed="index===heroIndex"></button>
-    <button type="button" class="medical-slide-arrow" @click="nextHeroSlide" aria-label="Next image"><ArrowRight :size="18"/></button>
-  </div>
-</div></section>
-      <section ref="statsRef" class="metrics container"><div class="metric"><CalendarDays/><span><small>{{T.founded}}</small><strong class="count-value">{{foundedCount}}</strong></span></div><div class="metric"><ChartNoAxesColumnIncreasing/><span><strong class="count-value">${{salesCount.toFixed(1)}}M+</strong><small>{{T.sales}}</small></span></div><div class="metric"><Layers3/><span><strong class="count-value">{{brandCount}}+</strong><small>{{T.brandLines}}</small></span></div><div class="metric last"><Globe2/><span><b>{{T.presence}}</b><small>Gulf · Iraq · Bosnia & Herzegovina<br/>Lebanon · Georgia · Türkiye</small></span></div></section>
-      <section class="categories-section container section-space"><div class="section-top"><div><div class="section-kicker"><span class="gold-line"></span>{{T.catSmall}}</div><h2>{{T.catTitle}}</h2></div><button @click="openCat('All')" class="subtle-link">{{T.allCategories}} <ArrowRight :size="17"/></button></div><div class="pc-home-select">
-        <select v-model="homeCategory" @change="browseHomeCategory" :aria-label="lang==='ar'?'اختر التصنيف':lang==='tr'?'Kategori seçin':'Choose product category'">
-          <option value="all">{{lang==='ar'?'اختر التصنيف أو تصفح كل المنتجات':lang==='tr'?'Kategori seçin veya tüm ürünlere bakın':'Choose a category or explore all products'}}</option>
-          <option v-for="c in wellnessCategories" :key="c.id" :value="c.id">{{c[lang] || c.en}}</option>
-        </select>
-        <span>{{lang==='ar'?'اختر فئة لتنتقل مباشرةً إلى منتجاتها':lang==='tr'?'Kategoriye göre ürünleri keşfedin':'Select a category to discover matching products'}}</span>
-      </div>
-      <div class="category-grid"><button class="category-card" v-for="tile in tiles" :key="tile.title" @click="openCat(tile.category)"><component :is="tile.icon" :size="28" :stroke-width="1.4" class="category-icon"/><h3>{{tile.title}}</h3><div class="category-photo"><img
-  :src="asset(`/products/p${String(tile.image).padStart(2, '0')}.webp`)"
-  :alt="tile.title"
-  loading="lazy"
-/></div><span class="category-arrow"><ArrowUpRight :size="17"/></span></button></div></section>
+      <section class="ph-video-hero" aria-label="PROHERB introduction">
+        <video
+          class="ph-video-hero__video"
+          :src="asset('/videos/proherb-hero.mp4')"
+          :poster="asset('/images/hero-proherb.webp')"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="metadata"
+          aria-hidden="true"
+          tabindex="-1"
+        ></video>
+        <div class="ph-video-hero__shade" aria-hidden="true"></div>
+        <div class="ph-video-hero__content">
+          <div class="ph-video-hero__eyebrow"><span class="gold-line"></span>{{ T.eyebrow }}</div>
+          <h1>{{ T.hero1 }}<br />{{ T.hero2 }}<br /><em>{{ T.hero3 }}</em></h1>
+          <p>{{ T.heroCopy }}</p>
+          <div class="ph-video-hero__buttons">
+            <RouterLink to="/products" class="green-button">{{ T.explore }} <ArrowRight :size="18" /></RouterLink>
+            <RouterLink to="/about" class="outline-button"><Play :size="18" /> {{ T.story }}</RouterLink>
+          </div>
+          <div class="ph-video-hero__scroll">{{ T.scroll }} <MoveDown :size="18" /></div>
+        </div>
+      </section>
+      <section ref="statsRef" class="metrics container"><div class="metric"><CalendarDays/><span><small>{{T.founded}}</small><strong class="count-value">{{foundedCount}}</strong></span></div><div class="metric"><ChartNoAxesColumnIncreasing/><span><strong class="count-value">${{salesCount.toFixed(1)}}M+</strong><small>{{T.sales}}</small></span></div><div class="metric"><Layers3/><span><strong class="count-value">{{brandCount}}</strong><small>{{T.brandLines}}</small></span></div><div class="metric last"><Globe2/><span><b>{{T.presence}}</b><small>Gulf · Iraq · Bosnia & Herzegovina<br/>Lebanon · Georgia · Türkiye</small></span></div></section>
+
+      <!-- Brand family: seamless, continuously moving logo strip -->
+      <section class="ph-brand-family" aria-label="PROHERB brand family">
+        <div class="ph-brand-family__heading container">
+          <div class="ph-brand-family__eyebrow">
+            <span class="ph-brand-family__rule"></span>
+            {{ lang === 'ar' ? 'عائلة علامات PROHERB' : lang === 'tr' ? 'PROHERB MARKA AİLESİ' : 'THE PROHERB BRAND FAMILY' }}
+          </div>
+          <h2>
+            {{ lang === 'ar' ? '26 علامة تجارية. هوية واحدة.' : lang === 'tr' ? '26 Marka. Tek Bir Çatı.' : '26 Brands. One PROHERB.' }}
+          </h2>
+          <p>
+            {{ lang === 'ar' ? 'علاماتنا التجارية، جميعها تحت مظلة PROHERB.' : lang === 'tr' ? 'Tüm markalarımız PROHERB çatısı altında.' : 'Our brands, united under the PROHERB umbrella.' }}
+          </p>
+        </div>
+
+        <div class="ph-brand-family__viewport" dir="ltr">
+          <div class="ph-brand-family__track">
+            <div v-for="copy in 2" :key="copy" class="ph-brand-family__group" :aria-hidden="copy === 2 ? 'true' : undefined">
+              <div v-for="brand in brandLogos" :key="`${copy}-${brand.id}`" class="ph-brand-family__item">
+                <img :src="asset(brand.image)" :alt="copy === 1 ? `PROHERB brand ${brand.id}` : ''" loading="lazy" draggable="false" />
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="ph-brand-family__footer" aria-hidden="true">PROHERB <span>✦</span> THE NATURAL LIFE</div>
+      </section>
+
+     
       <section class="ph-editorial container section-space">
         
 <div class="ph-editorial-photo">
@@ -267,24 +263,18 @@ onMounted(()=>{document.documentElement.dir=isRTL.value?'rtl':'ltr';document.doc
           </div>
         </div>
       </section>
-      <section class="featured-section container section-space"><div class="section-top"><div><div class="section-kicker"><span class="gold-line"></span>{{T.featured}}</div><h2>{{T.featuredTitle}}</h2></div><RouterLink class="subtle-link" to="/products">{{T.viewAll}} <ArrowRight :size="17"/></RouterLink></div><div class="featured-grid"><RouterLink v-for="p in featured" :key="p.id" :to="`/products/${p.slug}`" class="featured-card"><img :src="asset(p.image)" :alt="p.name" loading="lazy"/><div><h3>{{p.name}}</h3><p>{{p.specification}}</p><span class="ring-arrow"><ArrowRight :size="17"/></span></div></RouterLink></div></section>
-      <section class="ph-story section-space"><div class="container ph-story-inner">
-        <div class="ph-story-content"><div class="section-kicker"><span class="gold-line"></span>{{lang==='ar'?'شراكات طويلة الأمد':lang==='tr'?'UZUN VADELİ İŞ ORTAKLIKLARI':'BUILT FOR PARTNERSHIPS'}}</div>
-          <h2>{{lang==='ar'?'أكثر من منتجات. شراكات تتجاوز الحدود.':lang==='tr'?'Ürünlerin Ötesinde. Sınırları Aşan İş Birlikleri.':'More Than Products. Partnerships Without Borders.'}}</h2>
-          <p>{{lang==='ar'?'منذ عام 2018 طورت PROHERB علاقات مع عملاء وموزعين في تركيا والخليج والعراق ولبنان والبوسنة والهرسك وجورجيا. نركّز على تنوع المنتجات وسهولة التواصل وبناء علاقات مستمرة.':lang==='tr'?'PROHERB, 2018 yılından beri Türkiye, Körfez, Irak, Lübnan, Bosna Hersek ve Gürcistan pazarlarında müşteri ve distribütörlerle ilişkiler geliştirmiştir.':'Since 2018, PROHERB has developed relationships with customers and distributors across Türkiye, the Gulf, Iraq, Lebanon, Bosnia & Herzegovina and Georgia. Our focus is on access, product variety and long-term collaboration.'}}</p>
-          <div class="ph-story-points"><span><Check :size="17"/> {{lang==='ar'?'تنوع الفئات':lang==='tr'?'Ürün çeşitliliği':'Portfolio Diversity'}}</span><span><Check :size="17"/> {{lang==='ar'?'تواصل مباشر':lang==='tr'?'Kolay iletişim':'Accessible Communication'}}</span><span><Check :size="17"/> {{lang==='ar'?'شراكات دولية':lang==='tr'?'Uluslararası iş birlikleri':'International Partnerships'}}</span></div>
-          <button @click="goQuote()" class="green-button">{{T.quote}} <ArrowRight :size="17"/></button>
-        </div>
-<div class="ph-story-image">
-<img :src="asset('/images/pro2.png')" 
-    alt="PROHERB - International Partnerships"
-    loading="lazy"
-  />
-
-
-</div>
-
-      </div></section>
+      <section class="categories-section container section-space"><div class="section-top"><div><div class="section-kicker"><span class="gold-line"></span>{{T.catSmall}}</div><h2>{{T.catTitle}}</h2></div><button @click="openCat('All')" class="subtle-link">{{T.allCategories}} <ArrowRight :size="17"/></button></div><div class="pc-home-select">
+        <select v-model="homeCategory" @change="browseHomeCategory" :aria-label="lang==='ar'?'اختر التصنيف':lang==='tr'?'Kategori seçin':'Choose product category'">
+          <option value="all">{{lang==='ar'?'اختر التصنيف أو تصفح كل المنتجات':lang==='tr'?'Kategori seçin veya tüm ürünlere bakın':'Choose a category or explore all products'}}</option>
+          <option v-for="c in wellnessCategories" :key="c.id" :value="c.id">{{c[lang] || c.en}}</option>
+        </select>
+        <span>{{lang==='ar'?'اختر فئة لتنتقل مباشرةً إلى منتجاتها':lang==='tr'?'Kategoriye göre ürünleri keşfedin':'Select a category to discover matching products'}}</span>
+      </div>
+      <div class="category-grid"><button class="category-card" v-for="tile in tiles" :key="tile.title" @click="openCat(tile.category)"><component :is="tile.icon" :size="28" :stroke-width="1.4" class="category-icon"/><h3>{{tile.title}}</h3><div class="category-photo"><img
+  :src="asset(`/products/p${String(tile.image).padStart(2, '0')}.webp`)"
+  :alt="tile.title"
+  loading="lazy"
+/></div><span class="category-arrow"><ArrowUpRight :size="17"/></span></button></div></section>
       <section class="markets-band"><div class="container markets-inner"><div class="market-name"><div class="section-kicker">{{T.marketsSmall}}</div><h2>{{T.marketsTitle}}</h2></div><div class="markets-list"><div v-for="[name,iso] in markets" :key="iso"><Globe2 :size="23" stroke-width="1.4"/><span>{{name}}</span></div></div></div></section>
       <section class="home-cta"><div class="container home-cta-inner"><div><div class="section-kicker"><span class="gold-line"></span>PROHERB / PARTNERSHIPS</div><h2>{{T.ctaTitle}}</h2><p>{{T.ctaCopy}}</p></div><button @click="goQuote()" class="green-button">{{T.start}} <ArrowUpRight :size="18"/></button></div></section>
     </template>
@@ -294,7 +284,7 @@ onMounted(()=>{document.documentElement.dir=isRTL.value?'rtl':'ltr';document.doc
     @quote="goQuote()"
   />
 </template>
-    <template v-else-if="route.name==='experience'"><section class="interior-hero experience-hero"><div class="container"><div class="section-kicker"><span class="gold-line"></span>{{T.experienceIntro}}</div><h1>{{T.experienceHeadline}}</h1><p>{{T.experiencePara}}</p></div></section><section class="experience-stats container"><div><CalendarDays/><span>2018</span><small>{{T.founded}}</small></div><div><ChartNoAxesColumnIncreasing/><span>$2.5M+</span><small>{{T.sales}}</small></div><div><Layers3/><span>20+</span><small>{{T.brandLines}}</small></div></section><div class="container muted-note">{{T.salesNote}}</div><section class="experience-markets container section-space"><div class="section-kicker"><span class="gold-line"></span>{{T.marketsSmall}}</div><h2>{{T.marketsTitle}}</h2><div class="market-chips"><span v-for="m in markets" :key="m[1]"><Globe2 :size="17"/>{{m[0]}}</span></div></section><section class="vision"><div class="container"><div class="section-kicker">{{T.vision}}</div><blockquote>“{{T.visionText}}”</blockquote><p>{{T.visionNote}}</p></div></section></template>
+    <template v-else-if="route.name==='experience'"><section class="interior-hero experience-hero"><div class="container"><div class="section-kicker"><span class="gold-line"></span>{{T.experienceIntro}}</div><h1>{{T.experienceHeadline}}</h1><p>{{T.experiencePara}}</p></div></section><section class="experience-stats container"><div><CalendarDays/><span>2018</span><small>{{T.founded}}</small></div><div><ChartNoAxesColumnIncreasing/><span>$2.5M+</span><small>{{T.sales}}</small></div><div><Layers3/><span>26</span><small>{{T.brandLines}}</small></div></section><div class="container muted-note">{{T.salesNote}}</div><section class="experience-markets container section-space"><div class="section-kicker"><span class="gold-line"></span>{{T.marketsSmall}}</div><h2>{{T.marketsTitle}}</h2><div class="market-chips"><span v-for="m in markets" :key="m[1]"><Globe2 :size="17"/>{{m[0]}}</span></div></section><section class="vision"><div class="container"><div class="section-kicker">{{T.vision}}</div><blockquote>“{{T.visionText}}”</blockquote><p>{{T.visionNote}}</p></div></section></template>
     <template v-else-if="route.name==='products'">
       <ProductsLuxury :lang="lang" :products="products" :asset="asset" @quote="goQuote" />
     </template>
@@ -305,3 +295,240 @@ onMounted(()=>{document.documentElement.dir=isRTL.value?'rtl':'ltr';document.doc
   <button class="whatsapp-float" @click="openFloat" aria-label="WhatsApp / Request quote"><MessageCircle :size="25"/></button>
 </div>
 </template>
+
+
+<style>
+/* Homepage hero video — isolated from the former image-slider styles. */
+.ph-video-hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  min-height: min(820px, 94svh);
+  min-height: max(620px, calc(100svh - 82px));
+  width: 100%;
+  overflow: hidden;
+  background: #102d25;
+  color: #fff;
+}
+.ph-video-hero__video,
+.ph-video-hero__shade {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.ph-video-hero__video {
+  z-index: -2;
+  object-fit: cover;
+  object-position: center;
+}
+.ph-video-hero__shade {
+  z-index: -1;
+  background: linear-gradient(90deg, rgba(4, 22, 18, .78) 0%, rgba(4, 22, 18, .56) 48%, rgba(4, 22, 18, .32) 100%);
+}
+
+.ph-video-hero__content {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+
+  padding: 96px 5% 110px;
+
+  position: relative;
+  z-index: 1;
+
+  text-align: left;
+  direction: ltr;
+
+  text-shadow: 0 2px 15px rgba(0, 0, 0, .32);
+}
+
+/* اللغة العربية تبقى على اليمين */
+.is-rtl .ph-video-hero__content {
+  text-align: right;
+  direction: rtl;
+}
+
+.ph-video-hero__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #e9d5a5;
+  font-size: clamp(10px, 1vw, 13px);
+  letter-spacing: .15em;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.ph-video-hero h1 {
+  margin: 24px 0;
+  color: #fff;
+  font-size: clamp(46px, 6.1vw, 94px);
+  line-height: 1.07;
+  font-weight: 700;
+  letter-spacing: -.045em;
+  max-width: 940px;
+}
+.ph-video-hero h1 em { color: #ddc18a; font-style: italic; }
+.ph-video-hero__content > p {
+  color: #f3f3ed;
+  margin: 0 0 32px;
+  max-width: 640px;
+  font-size: clamp(15px, 1.45vw, 18px);
+  line-height: 1.8;
+}
+.ph-video-hero__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
+}
+.ph-video-hero__buttons a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  text-shadow: none;
+}
+.ph-video-hero__buttons .outline-button {
+  border: 1px solid rgba(255,255,255,.65);
+  color: #fff;
+  background: rgba(0,0,0,.12);
+}
+.ph-video-hero__scroll {
+  position: absolute;
+  bottom: 33px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 11px;
+  letter-spacing: .16em;
+  color: rgba(255,255,255,.88);
+}
+.is-rtl .ph-video-hero__shade,
+[dir="rtl"] .ph-video-hero__shade {
+  background: linear-gradient(270deg, rgba(4, 22, 18, .78) 0%, rgba(4, 22, 18, .56) 48%, rgba(4, 22, 18, .32) 100%);
+}
+@media (max-width: 700px) {
+  .ph-video-hero { min-height: max(650px, calc(100svh - 70px)); }
+  .ph-video-hero__content { padding: 80px 24px 92px; }
+  .ph-video-hero__shade { background: rgba(4, 22, 18, .65); }
+  .ph-video-hero h1 { font-size: clamp(42px, 11vw, 60px); }
+  .ph-video-hero__buttons { align-items: stretch; }
+  .ph-video-hero__scroll { bottom: 26px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ph-video-hero__video { display: none; }
+  .ph-video-hero { background: linear-gradient(115deg, #102d25, #284e3a); }
+}
+
+/* PROHERB brand family — logo-only, seamless horizontal marquee */
+.ph-brand-family {
+  position: relative;
+  padding: 76px 0 58px;
+  overflow: hidden;
+  background: linear-gradient(180deg, #fff 0%, #f8faf7 58%, #fff 100%);
+  color: #103e32;
+  text-align: center;
+}
+.ph-brand-family__heading { padding: 0 22px 31px; }
+.ph-brand-family__eyebrow {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  color: #af863c;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .18em;
+}
+.ph-brand-family__rule { width: 26px; height: 1px; background: #c7a468; }
+.ph-brand-family h2 {
+  margin: 14px 0 9px;
+  color: #103e32;
+  font-size: clamp(27px, 3.3vw, 44px);
+  line-height: 1.15;
+  letter-spacing: -.035em;
+}
+.ph-brand-family__heading p { margin: 0; color: #718179; font-size: 14px; }
+.ph-brand-family__viewport {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  padding: 17px 0 20px;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+}
+.ph-brand-family__track {
+  display: flex;
+  width: max-content;
+  animation: ph-brand-marquee 75s linear infinite;
+  will-change: transform;
+}
+.ph-brand-family__viewport:hover .ph-brand-family__track,
+.ph-brand-family__viewport:focus-within .ph-brand-family__track { animation-play-state: paused; }
+.ph-brand-family__group {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 16px;
+  padding-right: 16px;
+}
+.ph-brand-family__item {
+  display: flex;
+  flex: 0 0 174px;
+  width: 174px;
+  height: 112px;
+  align-items: center;
+  justify-content: center;
+  padding: 17px 20px;
+  box-sizing: border-box;
+  background: #fff;
+  border: 1px solid rgba(16,62,50,.075);
+  border-radius: 16px;
+  box-shadow: 0 6px 24px rgba(14,50,41,.045);
+  transition: box-shadow .3s ease, transform .3s ease, border-color .3s ease;
+}
+.ph-brand-family__item:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(14,50,41,.12);
+  border-color: rgba(177,137,66,.32);
+}
+.ph-brand-family__item img {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+@keyframes ph-brand-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.ph-brand-family__footer {
+  margin-top: 17px;
+  color: #a6b2ab;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .21em;
+}
+.ph-brand-family__footer span { color: #bb9556; margin: 0 8px; }
+@media (max-width: 700px) {
+  .ph-brand-family { padding: 52px 0 42px; }
+  .ph-brand-family__heading { padding-bottom: 21px; }
+  .ph-brand-family__group { gap: 11px; padding-right: 11px; }
+  .ph-brand-family__item { flex-basis: 138px; width: 138px; height: 94px; padding: 15px; border-radius: 13px; }
+  .ph-brand-family__track { animation-duration: 85s; }
+  .ph-brand-family__viewport { -webkit-mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent); mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ph-brand-family__track { animation: none; }
+  .ph-brand-family__viewport { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
+  .ph-brand-family__group:nth-child(2) { display: none; }
+}
+
+</style>
