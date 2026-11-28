@@ -230,7 +230,12 @@ watch(() => route.query.category, () => { mobileFilters.value=false })
 
 <template>
   <div class="pc-page" :dir="lang==='ar'?'rtl':'ltr'">
-    <section class="pc-hero">
+    <section
+      class="pc-hero pc-hero--image"
+      :style="{
+        backgroundImage: `linear-gradient(90deg, rgba(5, 31, 24, .84) 0%, rgba(5, 31, 24, .62) 55%, rgba(5, 31, 24, .34) 100%), url('${asset('/images/product1.jpeg')}')`
+      }"
+    >
       <div class="pc-container pc-hero-inner">
         <div class="pc-hero-text">
           <div class="pc-eyebrow"><span></span>{{ui.eyebrow}}</div>
@@ -367,3 +372,78 @@ watch(() => route.query.category, () => { mobileFilters.value=false })
     </section>
   </div>
 </template>
+
+<style scoped>
+/* Hero photo for the Products page; the asset() prop preserves the Vite base URL. */
+.pc-page .pc-hero--image {
+  position: relative;
+  isolation: isolate;
+  background-color: #103b2e;
+  background-position: center center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  min-height: 410px;
+  display: flex;
+  align-items: center;
+}
+
+.pc-page .pc-hero--image .pc-hero-inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+}
+
+.pc-page .pc-hero--image .pc-hero-text {
+  position: relative;
+  z-index: 2;
+  text-shadow: 0 2px 15px rgba(0, 0, 0, .4);
+}
+
+.pc-page .pc-hero--image .pc-eyebrow { color: #eed7a5; }
+.pc-page .pc-hero--image h1 { color: #fff; }
+.pc-page .pc-hero--image h1 em { color: #e5c78c; }
+.pc-page .pc-hero--image .pc-hero-text > p,
+.pc-page .pc-hero--image .pc-hero-meta { color: #f5f7f3; }
+
+/* Hide the old decorative P+ illustration so the photograph stays visible. */
+.pc-page .pc-hero--image .pc-hero-art { display: none; }
+
+@media (max-width: 700px) {
+  .pc-page .pc-hero--image {
+    min-height: 355px;
+    background-position: center;
+  }
+  .pc-page .pc-hero--image .pc-hero-inner {
+    padding-top: 64px;
+    padding-bottom: 64px;
+  }
+}
+
+/* Products Hero — text positioning */
+.pc-hero .pc-hero-text {
+  position: relative;
+  padding-left: clamp(35px, 6vw, 100px);
+  padding-right: 35px;
+}
+
+/* Arabic: keep text aligned to the right */
+.pc-page[dir="rtl"] .pc-hero .pc-hero-text {
+  padding-left: 35px;
+  padding-right: clamp(35px, 6vw, 100px);
+  text-align: right;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .pc-hero .pc-hero-text {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+
+  .pc-page[dir="rtl"] .pc-hero .pc-hero-text {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+}
+
+</style>

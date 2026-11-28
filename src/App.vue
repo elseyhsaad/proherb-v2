@@ -39,7 +39,7 @@ function animateStats() {
   if (reducedMotion) {
     foundedCount.value = 2018
     salesCount.value = 2.5
-    brandCount.value = 26
+    brandCount.value = 20
     return
   }
   const begin = performance.now()
@@ -49,7 +49,7 @@ function animateStats() {
     const eased = 1 - Math.pow(1-p, 3)
     foundedCount.value = Math.round(2018 * eased)
     salesCount.value = Number((2.5 * eased).toFixed(1))
-    brandCount.value = Math.round(26 * eased)
+    brandCount.value = Math.round(20 * eased)
     if (p < 1) counterFrame = requestAnimationFrame(tick)
   }
   counterFrame = requestAnimationFrame(tick)
@@ -78,11 +78,14 @@ const T=computed(()=>i18n[lang.value]||i18n.en)
 const isRTL=computed(()=>lang.value==='ar')
 const featured=[32,31,14,4].map(id=>products.find(p=>p.id===id)).filter(Boolean)
 const tiles=[{title:'Vitamins & Minerals',image:13,icon:Pill,category:'Vitamins & Minerals'},{title:'Gummies',image:26,icon:HeartPulse,category:'Gummies'},{title:'Herbal Oils',image:37,icon:Droplets,category:'Herbal Oils'},{title:'Sports Nutrition',image:22,icon:Dumbbell,category:'Sports & Energy'},{title:'Kids & Syrups',image:6,icon:Baby,category:'Kids & Family'},{title:'Beauty & Personal Care',image:45,icon:Flower2,category:'Beauty & Care'}]
-// All 26 brands belong to the PROHERB family.
-const brandLogos = Array.from({ length: 26 }, (_, i) => ({
-  id: i + 1,
-  image: `/images/br${i + 1}.png`
-}))
+// Show the 20 selected brands under the PROHERB family.
+const excludedBrandIds = new Set([1, 5, 6, 12, 14, 20])
+const brandLogos = Array.from({ length: 26 }, (_, i) => i + 1)
+  .filter(id => !excludedBrandIds.has(id))
+  .map(id => ({
+    id,
+    image: `/images/br${id}.png`
+  }))
 
 const markets=[['Gulf','GCC'],['Iraq','IQ'],['Bosnia & Herzegovina','BA'],['Lebanon','LB'],['Georgia','GE'],['Türkiye','TR']]
 const activeProduct=computed(()=>products.find(p=>p.slug===route.params.slug))
@@ -210,7 +213,7 @@ onMounted(()=>{document.documentElement.dir=isRTL.value?'rtl':'ltr';document.doc
             {{ lang === 'ar' ? 'عائلة علامات PROHERB' : lang === 'tr' ? 'PROHERB MARKA AİLESİ' : 'THE PROHERB BRAND FAMILY' }}
           </div>
           <h2>
-            {{ lang === 'ar' ? '26 علامة تجارية. هوية واحدة.' : lang === 'tr' ? '26 Marka. Tek Bir Çatı.' : '26 Brands. One PROHERB.' }}
+            {{ lang === 'ar' ? '20 علامة تجارية. هوية واحدة.' : lang === 'tr' ? '20 Marka. Tek Bir Çatı.' : '20 Brands. One PROHERB.' }}
           </h2>
           <p>
             {{ lang === 'ar' ? 'علاماتنا التجارية، جميعها تحت مظلة PROHERB.' : lang === 'tr' ? 'Tüm markalarımız PROHERB çatısı altında.' : 'Our brands, united under the PROHERB umbrella.' }}
@@ -284,7 +287,7 @@ onMounted(()=>{document.documentElement.dir=isRTL.value?'rtl':'ltr';document.doc
     @quote="goQuote()"
   />
 </template>
-    <template v-else-if="route.name==='experience'"><section class="interior-hero experience-hero"><div class="container"><div class="section-kicker"><span class="gold-line"></span>{{T.experienceIntro}}</div><h1>{{T.experienceHeadline}}</h1><p>{{T.experiencePara}}</p></div></section><section class="experience-stats container"><div><CalendarDays/><span>2018</span><small>{{T.founded}}</small></div><div><ChartNoAxesColumnIncreasing/><span>$2.5M+</span><small>{{T.sales}}</small></div><div><Layers3/><span>26</span><small>{{T.brandLines}}</small></div></section><div class="container muted-note">{{T.salesNote}}</div><section class="experience-markets container section-space"><div class="section-kicker"><span class="gold-line"></span>{{T.marketsSmall}}</div><h2>{{T.marketsTitle}}</h2><div class="market-chips"><span v-for="m in markets" :key="m[1]"><Globe2 :size="17"/>{{m[0]}}</span></div></section><section class="vision"><div class="container"><div class="section-kicker">{{T.vision}}</div><blockquote>“{{T.visionText}}”</blockquote><p>{{T.visionNote}}</p></div></section></template>
+    <template v-else-if="route.name==='experience'"><section class="interior-hero experience-hero"><div class="container"><div class="section-kicker"><span class="gold-line"></span>{{T.experienceIntro}}</div><h1>{{T.experienceHeadline}}</h1><p>{{T.experiencePara}}</p></div></section><section class="experience-stats container"><div><CalendarDays/><span>2018</span><small>{{T.founded}}</small></div><div><ChartNoAxesColumnIncreasing/><span>$2.5M+</span><small>{{T.sales}}</small></div><div><Layers3/><span>20</span><small>{{T.brandLines}}</small></div></section><div class="container muted-note">{{T.salesNote}}</div><section class="experience-markets container section-space"><div class="section-kicker"><span class="gold-line"></span>{{T.marketsSmall}}</div><h2>{{T.marketsTitle}}</h2><div class="market-chips"><span v-for="m in markets" :key="m[1]"><Globe2 :size="17"/>{{m[0]}}</span></div></section><section class="vision"><div class="container"><div class="section-kicker">{{T.vision}}</div><blockquote>“{{T.visionText}}”</blockquote><p>{{T.visionNote}}</p></div></section></template>
     <template v-else-if="route.name==='products'">
       <ProductsLuxury :lang="lang" :products="products" :asset="asset" @quote="goQuote" />
     </template>

@@ -13,7 +13,7 @@ const asset = path => `${import.meta.env.BASE_URL}${path.replace(/^\//, '')}`
 const detailPhotos = {
   nature: 'https://images.unsplash.com/photo-1526905105306-42bcc027c929?auto=format&fit=crop&w=1200&q=85',
   finish: 'https://images.unsplash.com/photo-1793539267097-48798960eed1?auto=format&fit=crop&w=1200&q=85',
-  colors: 'https://images.unsplash.com/photo-1567454469879-71d36da3f84c?auto=format&fit=crop&w=1200&q=85'
+  colors: asset('/images/honey.png')
 }
 const root = ref(null)
 const activePrinciple = ref(0)
@@ -169,7 +169,7 @@ onUnmounted(() => observer?.disconnect())
         <div class="al-signature-art al-reveal" aria-hidden="true">
           <div class="al-art-orbit al-art-orbit-outer"></div><div class="al-art-orbit al-art-orbit-inner"></div>
           <img class="al-signature-photo" :src="asset('/images/about-signature-leaf.webp')" alt="" loading="lazy"/><div class="al-signature-line"></div>
-          <span class="al-art-topleft">N / 01</span><span class="al-art-bottomright">{{ t.identityNote }}</span>
+          <span class="al-art-topleft"></span><span class="al-art-bottomright">{{ t.identityNote }}</span>
         </div>
       </div>
     </section>
@@ -449,7 +449,22 @@ onUnmounted(() => observer?.disconnect())
 .al-signature-art .al-signature-line,.al-signature-art .al-art-topleft,.al-signature-art .al-art-bottomright{z-index:2}
 .al-signature-art .al-art-topleft,.al-signature-art .al-art-bottomright{color:#345b4a;text-shadow:0 1px 8px #ffffffbc}
 .al-detail-color{display:block;background:#e9eee8}
-.al-detail-color img{display:block;width:100%;height:100%;object-fit:cover;filter:saturate(.92)}
+
+/* PROHERB Honey — Show complete image */
+.al-detail-color {
+  background: #f5f6f2;
+  overflow: hidden;
+}
+
+.al-detail-color img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  filter: none;
+}
+
 @media(max-width:1050px){.al-container{width:min(100% - 60px,1260px)}.al-detail-media{height:330px}.al-signature-art{height:440px}.al-art-orbit-outer{width:370px;height:370px}.al-art-orbit-inner{width:260px;height:260px}.al-dna-visual{min-height:510px}}
 @media(max-width:760px){.al-container{width:calc(100% - 38px)}.al-section{padding-block:85px}.al-hero{min-height:700px}.al-hero-copy{width:100%;padding:135px 0 120px}.al-hero h1{font-size:clamp(54px,12vw,85px)}.al-hero-leaf{height:360px;width:165px;inset-inline-end:-32px;top:18%;opacity:.38}.al-hero-halo{height:450px;width:450px;inset-inline-end:-220px}.al-hero-vertical{display:none}.al-hero-intro{max-width:440px}.al-signature-grid,.al-name-grid,.al-dna-grid,.al-human-grid{grid-template-columns:1fr;gap:52px}.al-signature-art{height:440px}.al-name-copy{order:-1}.al-mark-stage{min-height:350px}.al-detail-grid{grid-template-columns:1fr;gap:35px}.al-detail-offset{margin-top:0}.al-detail-media{height:380px}.al-details-head{margin-bottom:35px}.al-dna-visual{min-height:500px}.al-human-art{min-height:420px}.al-human-photo{height:420px}.al-human-badge{inset-inline-end:0;bottom:-18px}.al-manifesto-lines p{font-size:clamp(32px,7vw,58px)}.al-ending{padding:100px 0}}
 @media(max-width:420px){.al-hero{min-height:680px}.al-hero h1{font-size:53px}.al-section-title{font-size:40px}.al-signature-art{height:340px}.al-art-orbit-outer{width:310px;height:310px}.al-art-orbit-inner{width:220px;height:220px}.al-signature-leaf{height:235px;width:115px}.al-detail-media{height:310px}.al-dna-visual{min-height:440px}.al-dna-ring{width:270px;height:270px}.al-ring-b{width:190px;height:190px;top:80px}.al-dna-core{top:130px}.al-dna-description{inset-inline:20px}.al-ending h2{font-size:46px}}
