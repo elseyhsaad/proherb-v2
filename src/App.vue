@@ -4,6 +4,7 @@ import {RouterLink,useRoute,useRouter} from 'vue-router'
 import {ArrowRight,ArrowUpRight,ChevronDown,Menu,X,Globe2,CalendarDays,ChartNoAxesColumnIncreasing,Layers3,Leaf,FlaskConical,ShieldCheck,Package,HeartPulse,Instagram,Facebook,Linkedin,Youtube,Mail,MapPin,Phone,MessageCircle,Dumbbell,Baby,Flower2,Pill,Droplets,Search,Check,Copy,ArrowLeft,MoveDown,Play,Send} from 'lucide-vue-next'
 import {products,brands,categories} from './data'
 import AboutLuxury from './components/AboutLuxury.vue'
+import ExperienceLuxury from './components/ExperienceLuxury.vue'
 import ProductsLuxury from './components/ProductsLuxury.vue'
 import { wellnessCategories } from './wellnessCategories'
 import './products-luxury.css'
@@ -287,7 +288,9 @@ onMounted(()=>{document.documentElement.dir=isRTL.value?'rtl':'ltr';document.doc
     @quote="goQuote()"
   />
 </template>
-    <template v-else-if="route.name==='experience'"><section class="interior-hero experience-hero"><div class="container"><div class="section-kicker"><span class="gold-line"></span>{{T.experienceIntro}}</div><h1>{{T.experienceHeadline}}</h1><p>{{T.experiencePara}}</p></div></section><section class="experience-stats container"><div><CalendarDays/><span>2018</span><small>{{T.founded}}</small></div><div><ChartNoAxesColumnIncreasing/><span>$2.5M+</span><small>{{T.sales}}</small></div><div><Layers3/><span>20</span><small>{{T.brandLines}}</small></div></section><div class="container muted-note">{{T.salesNote}}</div><section class="experience-markets container section-space"><div class="section-kicker"><span class="gold-line"></span>{{T.marketsSmall}}</div><h2>{{T.marketsTitle}}</h2><div class="market-chips"><span v-for="m in markets" :key="m[1]"><Globe2 :size="17"/>{{m[0]}}</span></div></section><section class="vision"><div class="container"><div class="section-kicker">{{T.vision}}</div><blockquote>“{{T.visionText}}”</blockquote><p>{{T.visionNote}}</p></div></section></template>
+    <template v-else-if="route.name==='experience'">
+      <ExperienceLuxury :lang="lang" @quote="goQuote()" />
+    </template>
     <template v-else-if="route.name==='products'">
       <ProductsLuxury :lang="lang" :products="products" :asset="asset" @quote="goQuote" />
     </template>
