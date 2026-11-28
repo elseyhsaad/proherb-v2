@@ -2,7 +2,7 @@
 import { computed, ref, watch } from 'vue'
 import { useRoute, useRouter, RouterLink } from 'vue-router'
 import { Search, SlidersHorizontal, ChevronRight, ArrowUpRight, X, PackageCheck, ArrowRight, LayoutGrid } from 'lucide-vue-next'
-import { wellnessCategories, groupForProduct, labelForCategory } from '../wellnessCategories'
+
 
 const props = defineProps({
   products: { type: Array, required: true },
@@ -18,7 +18,7 @@ const sortBy = ref('featured')
 const mobileFilters = ref(false)
 const activeCategory = computed(() => {
   const value = String(route.query.category || 'all')
-  return wellnessCategories.some(c => c.id === value) ? value : 'all'
+  return productTypes.some(c => c.id === value) ? value : 'all'
 })
 const ui = computed(() => ({
   en: { eyebrow:'PROHERB / PRODUCT COLLECTION', a:'Explore Wellness.', b:'Discover Possibilities.', intro:'Explore our diverse portfolio by wellness category, product line, or brand.', all:'All Products', browse:'Browse Categories', search:'Search products or brands...', brands:'All brands', sort:'Sort', featured:'Featured', az:'Name A–Z', za:'Name Z–A', results:'products', details:'View Product', inquire:'Request a Quote', clear:'Clear filters', empty:'No products in this selection yet.', emptySub:'Try a different category or browse the full collection.', filter:'Categories', note:'Category placement is for catalog navigation only; it does not establish medical indications or treatment claims.', new:'More products coming soon' },
@@ -27,133 +27,194 @@ const ui = computed(() => ({
 }[props.lang] || {
  eyebrow:'PROHERB / PRODUCT COLLECTION', a:'Explore Wellness.', b:'Discover Possibilities.', intro:'Explore our diverse portfolio by wellness category, product line, or brand.', all:'All Products', browse:'Browse Categories', search:'Search products or brands...', brands:'All brands', sort:'Sort', featured:'Featured', az:'Name A–Z', za:'Name Z–A', results:'products', details:'View Product', inquire:'Request a Quote', clear:'Clear filters', empty:'No products in this selection yet.', emptySub:'Try a different category or browse the full collection.', filter:'Categories', note:'Category placement is for catalog navigation only; it does not establish medical indications or treatment claims.', new:'More products coming soon'
 }))
+
 const productTypes = [
-  { id: 'shampoos', en: 'Shampoos', ar: 'شامبو', tr: 'Şampuanlar' },
-{ id: 'other', en: 'Other Products', ar: 'منتجات أخرى', tr: 'Diğer Ürünler' },
-  { id: 'ointments', en: 'Ointments', ar: 'مراهم', tr: 'Merhemler' },
-{ id: 'drinks', en: 'Drinks', ar: 'مشروبات', tr: 'İçecekler' },
-{ id: 'fragrances', en: 'Fragrances', ar: 'عطور', tr: 'Parfümler' },
-  { id: 'capsules', en: 'Capsules', ar: 'كبسولات', tr: 'Kapsüller' },
-  { id: 'tablets', en: 'Tablets', ar: 'حبوب', tr: 'Tabletler' },
-  { id: 'gummies', en: 'Gummies', ar: 'غاميز', tr: 'Gummies' },
-  { id: 'syrups', en: 'Syrups', ar: 'شراب', tr: 'Şuruplar' },
-  { id: 'serums', en: 'Serums', ar: 'سيرومات', tr: 'Serumlar' },
-  { id: 'oils-drops', en: 'Oils & Drops', ar: 'زيوت وقطرات', tr: 'Yağlar ve Damlalar' },
-  { id: 'sprays', en: 'Sprays', ar: 'بخاخات', tr: 'Spreyler' },
-  { id: 'creams-gels', en: 'Creams & Gels', ar: 'كريمات وجل', tr: 'Kremler ve Jeller' },
-  { id: 'powders', en: 'Powders', ar: 'مساحيق', tr: 'Toz Ürünler' },
-  { id: 'effervescent', en: 'Effervescent', ar: 'فوّار', tr: 'Efervesan' },
-  { id: 'liquids', en: 'Liquid Supplements', ar: 'مكملات سائلة', tr: 'Sıvı Takviyeler' },
-  { id: 'personal-care', en: 'Personal Care', ar: 'عناية شخصية', tr: 'Kişisel Bakım' },
-  { id: 'other', en: 'Other Products', ar: 'منتجات أخرى', tr: 'Diğer Ürünler' },
-  { id: 'lozenges', en: 'Lozenges', ar: 'أقراص مص', tr: 'Pastiller' },
-{ id: 'lotions', en: 'Lotions', ar: 'لوشن', tr: 'Losyonlar' },
-{
-  id: 'honey',
-  en: 'Honey Products',
-  ar: 'منتجات العسل',
-  tr: 'Bal Ürünleri'
-},
-  
+  {
+    id: 'syrup',
+    en: 'Syrup',
+    ar: 'شراب',
+    tr: 'Şuruplar'
+  },
+  {
+    id: 'drops-spray',
+    en: 'Drops & Spray',
+    ar: 'قطرات وبخاخات',
+    tr: 'Damla ve Sprey'
+  },
+  {
+    id: 'vials-sachets',
+    en: 'Vials, Twist-off & Sachets',
+    ar: 'أمبولات وأكياس',
+    tr: 'Flakon, Twist-off ve Saşe'
+  },
+  {
+    id: 'effervescent-powders',
+    en: 'Effervescents & Powders',
+    ar: 'فوّار ومساحيق',
+    tr: 'Efervesan ve Tozlar'
+  },
+  {
+    id: 'tablets',
+    en: 'Tablets',
+    ar: 'أقراص',
+    tr: 'Tabletler'
+  },
+  {
+    id: 'capsules',
+    en: 'Capsules',
+    ar: 'كبسولات',
+    tr: 'Kapsüller'
+  },
+  {
+    id: 'softgels',
+    en: 'Soft Gel Capsules',
+    ar: 'كبسولات جيلاتينية',
+    tr: 'Yumuşak Kapsüller'
+  },
+  {
+    id: 'ointments-creams',
+    en: 'Ointments & Creams',
+    ar: 'مراهم وكريمات',
+    tr: 'Merhem ve Kremler'
+  },
+  {
+    id: 'gummies',
+    en: 'Gummies',
+    ar: 'غاميز',
+    tr: 'Çiğnenebilir Gummies'
+  },
+  {
+    id: 'honey-energetics',
+    en: 'Honey & Energetics',
+    ar: 'العسل ومنتجات الطاقة',
+    tr: 'Bal ve Enerji Ürünleri'
+  },
+  {
+    id: 'medical-cosmetics',
+    en: 'Medical Cosmetics',
+    ar: 'مستحضرات التجميل الطبية',
+    tr: 'Medikal Kozmetik'
+  }
 ]
 
 
 
 const productTypeIds = {
-  honey: [70,71,72,73,74,75,47],
 
-  capsules: [
-    1,2,3,17,23,33,43,44,46,52,53,
-    55,56,57,60,61,66,68,
-    80,84,90,91,
-    94,103,104,111,112,114,115,122,124,130
+  syrup: [
+    5,6,7,8,9,10,11,12,116
+  ],
+
+  'drops-spray': [
+    18,37,48,51,65,79,83,99,107,113,119,127
+  ],
+
+  'vials-sachets': [
+    19,20,31,58,88,105,128
+  ],
+
+  'effervescent-powders': [
+    14,22,62,86,89,106
   ],
 
   tablets: [
-    4,13,15,16,21,39,81,82,
-    95,97,110,125
+    4,13,15,16,21,39,54,55,56,57,
+    63,67,68,69,81,82,97,110,125
+  ],
+
+  capsules: [
+    23,33,43,44,46,60,61,66,
+    80,90,91,94,111,112,114,120,
+    122,124,126,130
+  ],
+
+  softgels: [
+    1,2,3,17,52,53,84,95,103,104,115
+  ],
+
+  'ointments-creams': [
+    45,50,76,78,85,96,98,100,
+    108,109,118,129
   ],
 
   gummies: [
     25,26,27,28,29,30,40,41,87
   ],
 
-  syrups: [
-    5,6,7,8,9,10,11,12,116
+  'honey-energetics': [
+    47,70,71,72,73,74,75,92
   ],
 
-  serums: [24,77,117],
+  'medical-cosmetics': [
+    24,42,49,64,77,93,101,102,
+    117,121,123
+  ]
 
-  'oils-drops': [
-    18,37,83,99,113,127
-  ],
-
-  sprays: [
-    48,51,65,79,101,107
-  ],
-
-  'creams-gels': [
-    45,50,85,100,109,118,129
-  ],
-
-  powders: [22,62,106],
-
-  effervescent: [14,86,89],
-
-  liquids: [
-    19,20,31,58,88,105,119
-  ],
-
-  'personal-care': [42,49],
-
-  lozenges: [54,63,67,69],
-
-  lotions: [
-    64,78,98,108
-  ],
-
-  ointments: [76],
-
-  drinks: [92],
-
-  fragrances: [93],
-
-  shampoos: [121,123],
-
-  other: [96,102,120,126,128]
 }
 
 
+
+
+const productTypeLookup = Object.fromEntries(
+  Object.entries(productTypeIds).flatMap(
+    ([type, ids]) => ids.map(id => [id, type])
+  )
+)
 
 function getProductType(product) {
-  return product.productType ||
-    Object.keys(productTypeIds).find(type =>
-      productTypeIds[type].includes(Number(product.id))
-    ) ||
-    'other'
+  return productTypeLookup[Number(product.id)] || null
 }
-const counts = computed(() => Object.fromEntries(wellnessCategories.map(c => [c.id, props.products.filter(p => groupForProduct(p) === c.id).length])))
+
+
+const counts = computed(() =>
+  Object.fromEntries(
+    productTypes.map(c => [
+      c.id,
+      props.products.filter(
+        p => getProductType(p) === c.id
+      ).length
+    ])
+  )
+)
+
+
 const visible = computed(() => {
+
   let list = props.products.filter(p =>
-    (activeCategory.value === 'all' ||
-      groupForProduct(p) === activeCategory.value) &&
-    (productType.value === 'all' ||
-      getProductType(p) === productType.value) &&
+
+    // تصنيف القائمة اليسارية
+    (
+      activeCategory.value === 'all' ||
+      getProductType(p) === activeCategory.value
+    ) &&
+
+    // فلتر أنواع المنتجات العلوي
+    (
+      productType.value === 'all' ||
+      getProductType(p) === productType.value
+    ) &&
+
+    // البحث باسم المنتج أو العلامة
     `${p.name} ${p.brand} ${p.specification}`
       .toLowerCase()
       .includes(term.value.trim().toLowerCase())
+
   )
 
+  // ترتيب المنتجات
   if (sortBy.value !== 'featured') {
+
     list = [...list].sort((a, b) =>
       sortBy.value === 'az'
         ? a.name.localeCompare(b.name)
         : b.name.localeCompare(a.name)
     )
+
   }
 
   return list
 })
+
 function chooseCategory(category) {
   router.push({path:'/products', query:category==='all' ? {} : {category}})
   mobileFilters.value = false
@@ -175,7 +236,15 @@ watch(() => route.query.category, () => { mobileFilters.value=false })
           <div class="pc-eyebrow"><span></span>{{ui.eyebrow}}</div>
           <h1>{{ui.a}} <em>{{ui.b}}</em></h1>
           <p>{{ui.intro}}</p>
-          <div class="pc-hero-meta"><PackageCheck :size="18"/>{{products.length}} {{ui.results}} <span class="pc-meta-dot"></span> {{wellnessCategories.length}} {{ui.browse}}</div>
+         <div class="pc-hero-meta">
+  <PackageCheck :size="18"/>
+
+  {{ products.length }} {{ ui.results }}
+
+  <span class="pc-meta-dot"></span>
+
+  {{ productTypes.length }} {{ ui.browse }}
+</div>
         </div>
         <div class="pc-hero-art" aria-hidden="true">
           <span class="pc-orbit pc-orbit-1"></span><span class="pc-orbit pc-orbit-2"></span>
@@ -213,9 +282,22 @@ watch(() => route.query.category, () => { mobileFilters.value=false })
           <button type="button" class="pc-category" :class="{'pc-category-active':activeCategory==='all'}" @click="chooseCategory('all')">
             <span>{{ui.all}}</span><small>{{products.length}}</small>
           </button>
-          <button v-for="c in wellnessCategories" :key="c.id" type="button" class="pc-category" :class="{'pc-category-active':activeCategory===c.id}" @click="chooseCategory(c.id)">
-            <span>{{c[lang] || c.en}}</span><small>{{counts[c.id]}}</small>
-          </button>
+       
+<button
+  v-for="c in productTypes"
+  :key="c.id"
+  type="button"
+  class="pc-category"
+  :class="{
+    'pc-category-active': activeCategory === c.id
+  }"
+  @click="chooseCategory(c.id)"
+>
+  <span>{{ c[lang] || c.en }}</span>
+
+  <small>{{ counts[c.id] }}</small>
+</button>
+
           <p class="pc-sidebar-note">{{ui.note}}</p>
         </aside>
 
@@ -223,7 +305,14 @@ watch(() => route.query.category, () => { mobileFilters.value=false })
           <div class="pc-results-head">
             <div>
               <div class="pc-results-kicker">{{ui.eyebrow}}</div>
-              <h2>{{activeCategory==='all' ? ui.all : labelForCategory(activeCategory,lang)}}</h2>
+             <h2>
+  {{
+    activeCategory === 'all'
+      ? ui.all
+      : productTypes.find(c => c.id === activeCategory)?.[lang]
+        || productTypes.find(c => c.id === activeCategory)?.en
+  }}
+</h2>
             </div>
             <span class="pc-results-number">{{visible.length}} {{ui.results}}</span>
           </div>
@@ -237,10 +326,33 @@ watch(() => route.query.category, () => { mobileFilters.value=false })
                 <span class="pc-brand">{{p.brand}}</span>
                 <h3><RouterLink :to="`/products/${p.slug}`">{{p.name}}</RouterLink></h3>
                 <div class="pc-spec">{{p.specification}}</div>
-                <div class="pc-card-footer">
-                  <span>{{labelForCategory(groupForProduct(p),lang)}}</span>
-                  <button type="button" @click="emit('quote',p.name)" :aria-label="ui.inquire"><ArrowRight :size="19"/></button>
-                </div>
+          
+<div class="pc-card-footer">
+
+  <span>
+    {{
+      productTypes.find(
+        c => c.id === getProductType(p)
+      )?.[lang] ||
+
+      productTypes.find(
+        c => c.id === getProductType(p)
+      )?.en ||
+
+      ''
+    }}
+  </span>
+
+  <button
+    type="button"
+    @click="emit('quote', p.name)"
+    :aria-label="ui.inquire"
+  >
+    <ArrowRight :size="19"/>
+  </button>
+
+</div>
+
               </div>
             </article>
           </div>
