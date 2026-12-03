@@ -1,77 +1,73 @@
+
 export const wellnessCategories = [
   {
-    "id": "energy",
-    "en": "Energy & Performance",
-    "ar": "الطاقة والأداء",
-    "tr": "Enerji ve Performans"
+    id: 'syrup',
+    en: 'Syrup',
+    ar: 'الشراب',
+    tr: 'Şuruplar'
   },
   {
-    "id": "bones",
-    "en": "Bones, Joint & Mobility",
-    "ar": "العظام والمفاصل والحركة",
-    "tr": "Kemik, Eklem ve Hareket"
+    id: 'drops-spray',
+    en: 'Drops & Spray',
+    ar: 'القطرات والبخاخات',
+    tr: 'Damla ve Spreyler'
   },
   {
-    "id": "vitamins",
-    "en": "Vitamins & Minerals",
-    "ar": "الفيتامينات والمعادن",
-    "tr": "Vitaminler ve Mineraller"
+    id: 'vials-sachets',
+    en: 'Vials, Twist-off & Sachets',
+    ar: 'الأمبولات والعبوات الصغيرة والأكياس',
+    tr: 'Flakon, Twist-off ve Saşeler'
   },
   {
-    "id": "beauty",
-    "en": "Skin, Hair & Beauty",
-    "ar": "البشرة والشعر والجمال",
-    "tr": "Cilt, Saç ve Güzellik"
+    id: 'effervescent-powders',
+    en: 'Effervescents & Powders',
+    ar: 'الفوّارات والمساحيق',
+    tr: 'Efervesanlar ve Tozlar'
   },
   {
-    "id": "immunity",
-    "en": "Immunity",
-    "ar": "المناعة",
-    "tr": "Bağışıklık"
+    id: 'tablets',
+    en: 'Tablets',
+    ar: 'الأقراص',
+    tr: 'Tabletler'
   },
   {
-    "id": "gut",
-    "en": "Gut Health & Digestion",
-    "ar": "الهضم وصحة الأمعاء",
-    "tr": "Sindirim ve Bağırsak Sağlığı"
+    id: 'capsules',
+    en: 'Capsules',
+    ar: 'الكبسولات',
+    tr: 'Kapsüller'
   },
   {
-    "id": "brain",
-    "en": "Brain, Mood & Sleep",
-    "ar": "الدماغ والمزاج والنوم",
-    "tr": "Beyin, Ruh Hali ve Uyku"
+    id: 'softgels',
+    en: 'Soft Gel Capsules',
+    ar: 'الكبسولات الجيلاتينية الطرية',
+    tr: 'Yumuşak Jel Kapsüller'
   },
   {
-    "id": "heart",
-    "en": "Heart Health",
-    "ar": "صحة القلب",
-    "tr": "Kalp Sağlığı"
+    id: 'ointments-creams',
+    en: 'Ointments & Creams',
+    ar: 'المراهم والكريمات',
+    tr: 'Merhemler ve Kremler'
   },
   {
-    "id": "sport",
-    "en": "Sport & Exercise Nutrition",
-    "ar": "التغذية الرياضية",
-    "tr": "Spor ve Egzersiz Beslenmesi"
+    id: 'gummies',
+    en: 'Gummies',
+    ar: 'الحلوى الجيلاتينية',
+    tr: 'Çiğnenebilir Jel Takviyeler'
   },
   {
-    "id": "women",
-    "en": "Womens Health",
-    "ar": "صحة المرأة",
-    "tr": "Kadın Sağlığı"
+    id: 'honey-energetics',
+    en: 'Honey & Energetics',
+    ar: 'العسل ومنتجات الطاقة',
+    tr: 'Bal ve Enerji Ürünleri'
   },
   {
-    "id": "men",
-    "en": "Mens Health",
-    "ar": "صحة الرجل",
-    "tr": "Erkek Sağlığı"
-  },
-  {
-    "id": "herbal",
-    "en": "Herbal & Natural Remedies",
-    "ar": "المنتجات العشبية والطبيعية",
-    "tr": "Bitkisel ve Doğal Ürünler"
+    id: 'medical-cosmetics',
+    en: 'Medical Cosmetics',
+    ar: 'مستحضرات التجميل الطبية',
+    tr: 'Medikal Kozmetik'
   }
 ]
+
 
 // Provisional catalog/navigation groupings, not medical claims.
 // Review category assignment against official product documentation before publishing.
