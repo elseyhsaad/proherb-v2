@@ -1,5 +1,6 @@
 <script setup>
 import { computed, ref, watch } from 'vue'
+import { wellnessCategories } from '../wellnessCategories'
 import { useRoute, useRouter, RouterLink } from 'vue-router'
 import { Search, SlidersHorizontal, ChevronRight, ArrowUpRight, X, PackageCheck, ArrowRight, LayoutGrid } from 'lucide-vue-next'
 
@@ -28,76 +29,27 @@ const ui = computed(() => ({
  eyebrow:'PROHERB / PRODUCT COLLECTION', a:'Explore Wellness.', b:'Discover Possibilities.', intro:'Explore our diverse portfolio by wellness category, product line, or brand.', all:'All Products', browse:'Browse Categories', search:'Search products or brands...', brands:'All brands', sort:'Sort', featured:'Featured', az:'Name A–Z', za:'Name Z–A', results:'products', details:'View Product', inquire:'Request a Quote', clear:'Clear filters', empty:'No products in this selection yet.', emptySub:'Try a different category or browse the full collection.', filter:'Categories', note:'Category placement is for catalog navigation only; it does not establish medical indications or treatment claims.', new:'More products coming soon'
 }))
 
-const productTypes = [
-  {
-    id: 'syrup',
-    en: 'Syrup',
-    ar: 'شراب',
-    tr: 'Şuruplar'
-  },
-  {
-    id: 'drops-spray',
-    en: 'Drops & Spray',
-    ar: 'قطرات وبخاخات',
-    tr: 'Damla ve Sprey'
-  },
-  {
-    id: 'vials-sachets',
-    en: 'Vials, Twist-off & Sachets',
-    ar: 'أمبولات وأكياس',
-    tr: 'Flakon, Twist-off ve Saşe'
-  },
-  {
-    id: 'effervescent-powders',
-    en: 'Effervescents & Powders',
-    ar: 'فوّار ومساحيق',
-    tr: 'Efervesan ve Tozlar'
-  },
-  {
-    id: 'tablets',
-    en: 'Tablets',
-    ar: 'أقراص',
-    tr: 'Tabletler'
-  },
-  {
-    id: 'capsules',
-    en: 'Capsules',
-    ar: 'كبسولات',
-    tr: 'Kapsüller'
-  },
-  {
-    id: 'softgels',
-    en: 'Soft Gel Capsules',
-    ar: 'كبسولات جيلاتينية',
-    tr: 'Yumuşak Kapsüller'
-  },
-  {
-    id: 'ointments-creams',
-    en: 'Ointments & Creams',
-    ar: 'مراهم وكريمات',
-    tr: 'Merhem ve Kremler'
-  },
-  {
-    id: 'gummies',
-    en: 'Gummies',
-    ar: 'غاميز',
-    tr: 'Çiğnenebilir Gummies'
-  },
-  {
-    id: 'honey-energetics',
-    en: 'Honey & Energetics',
-    ar: 'العسل ومنتجات الطاقة',
-    tr: 'Bal ve Enerji Ürünleri'
-  },
-  {
-    id: 'medical-cosmetics',
-    en: 'Medical Cosmetics',
-    ar: 'مستحضرات التجميل الطبية',
-    tr: 'Medikal Kozmetik'
-  }
+// Compact packaging categories are used in navigation and filters.
+// Detailed product families below are shown only on All Products.
+const productTypes = wellnessCategories
+
+const displayGroups = [
+  {"id": "syrup", "en": "Syrups & Liquid Supplements", "ar": "الشرابات والمكملات السائلة", "tr": "Şuruplar ve Sıvı Takviyeler"},
+  {"id": "softgels", "en": "Soft Gel Capsules", "ar": "السوفت جيل", "tr": "Yumuşak Jel Kapsüller"},
+  {"id": "drops-spray", "en": "Drops & Sprays", "ar": "القطرات والبخاخات", "tr": "Damla ve Spreyler"},
+  {"id": "collagen", "en": "Collagen Collection", "ar": "منتجات الكولاجين", "tr": "Kolajen Ürünleri"},
+  {"id": "gummies", "en": "Gummies", "ar": "المنتجات الجيلاتينية", "tr": "Gummy Takviyeler"},
+  {"id": "vials-sachets", "en": "Vials & Sachets", "ar": "الأمبولات والأكياس", "tr": "Flakonlar ve Saşeler"},
+  {"id": "tablets", "en": "Tablets & Lozenges", "ar": "الأقراص وأقراص المص", "tr": "Tabletler ve Pastiller"},
+  {"id": "capsules", "en": "Capsules", "ar": "الكبسولات", "tr": "Kapsüller"},
+  {"id": "effervescent-powders", "en": "Effervescents & Powders", "ar": "الفوّارات والمساحيق", "tr": "Efervesanlar ve Tozlar"},
+  {"id": "herbal-oils", "en": "Herbal Oils", "ar": "الزيوت العشبية", "tr": "Bitkisel Yağlar"},
+  {"id": "ointments-creams", "en": "Ointments, Creams & Gels", "ar": "المراهم والكريمات والجل", "tr": "Merhemler Kremler ve Jeller"},
+  {"id": "medical-cosmetics", "en": "Skin, Hair & Personal Care", "ar": "العناية بالبشرة والشعر", "tr": "Cilt Saç ve Kişisel Bakım"},
+  {"id": "honey-energetics", "en": "Energy & Other Wellness", "ar": "منتجات الطاقة والعناية الأخرى", "tr": "Enerji ve Diğer Ürünler"},
+  {"id": "honey", "en": "Honey Products", "ar": "منتجات العسل", "tr": "Bal Ürünleri"},
+  {"id": "other", "en": "Other Products", "ar": "منتجات أخرى", "tr": "Diğer Ürünler"}
 ]
-
-
 
 const productTypeIds = {
 
@@ -161,10 +113,69 @@ const productTypeLookup = Object.fromEntries(
   )
 )
 
-function getProductType(product) {
-  return productTypeLookup[Number(product.id)] || null
+function getProductGroup(product) {
+  const name = String(product.name || '').toLowerCase()
+  const brand = String(product.brand || '').toLowerCase()
+  const spec = String(product.specification || '').toLowerCase()
+  const explicit = product.categoryId || productTypeLookup[Number(product.id)] || ''
+
+  // Specific families first, so all their products stay together.
+  // A honey-flavored syrup remains in Syrups, not the Honey Products family.
+  if (brand.includes('pro honey') || /^(pro honey|honey pro)/i.test(name)) return 'honey'
+  if (name.includes('collagen') || brand.includes('collagene')) return 'collagen'
+
+  // Named dosage forms override older, sometimes inconsistent ID lists.
+  if (/\b(syrup|şurup|sherbet)\b/i.test(name) || explicit === 'syrup') return 'syrup'
+  if (/\b(soft\s?gels?|soft\s?gel capsules?)\b/i.test(name + ' ' + spec)) return 'softgels'
+  if (/\b(oil)\b/i.test(name) && !/capsules?|softgels?/i.test(name + ' ' + spec)) return 'herbal-oils'
+  if (/\b(drops?|sprays?)\b/i.test(name) || explicit === 'drops-spray') return 'drops-spray'
+  if (/\b(gummies|gummy)\b/i.test(name) || explicit === 'gummies') return 'gummies'
+  if (/\b(serum|shampoo|cleanser|lotion|soap|skin|face|hair)\b/i.test(name) && explicit === 'medical-cosmetics') return 'medical-cosmetics'
+
+  // 'honey-energetics' is retained for old links, but honey gets its own group.
+  if (explicit === 'honey-energetics') return 'honey-energetics'
+  return displayGroups.some(t => t.id === explicit) ? explicit : 'other'
 }
 
+// Sidebar and dropdown use the eleven requested categories.
+// All Products uses getProductGroup() independently.
+function getProductType(product) {
+  const name = String(product.name || '').toLowerCase()
+  const brand = String(product.brand || '').toLowerCase()
+  const spec = String(product.specification || '').toLowerCase()
+  const explicit = String(product.categoryId || '')
+  const legacy = productTypeLookup[Number(product.id)] || ''
+  const group = getProductGroup(product)
+  const combined = `${name} ${spec}`
+
+  // Sidebar uses the original eleven package-type categories only.
+  // All Products grouping (including Collagen) is independent.
+  if (group === 'honey') return 'honey-energetics'
+  if (/\b(soft\s?gels?)\b/i.test(combined)) return 'softgels'
+  if (/\b(gummies|gummy)\b/i.test(combined)) return 'gummies'
+  if (/\b(syrup|şurup)\b/i.test(name)) return 'syrup'
+  if (/\b(drops?|sprays?)\b/i.test(name)) return 'drops-spray'
+  if (/\b(cream|ointment|gel)\b/i.test(name)) return 'ointments-creams'
+  if (/\b(tablets?|lozenges?)\b/i.test(name)) return 'tablets'
+  if (/\b(sachets?|vials?|twist.off|shots?)\b/i.test(name)) return 'vials-sachets'
+
+  if (wellnessCategories.some(c => c.id === explicit)) return explicit
+  if (wellnessCategories.some(c => c.id === legacy)) return legacy
+
+  // The Collagen family must still be reachable via a dosage-form filter.
+  if (group === 'collagen') {
+    if (/\b(gummies|gummy)\b/.test(spec)) return 'gummies'
+    if (/\b(capsules?)\b/.test(spec)) return 'capsules'
+    if (/\b(powder|granules|effervescent)\b/.test(spec)) return 'effervescent-powders'
+    if (/\b(serum|cream|face|skin)\b/.test(combined)) return 'medical-cosmetics'
+    return 'vials-sachets'
+  }
+  if (group === 'herbal-oils') return 'drops-spray'
+  if (group === 'honey-energetics') return 'honey-energetics'
+  if (group === 'other') return 'medical-cosmetics'
+  if (wellnessCategories.some(c => c.id === group)) return group
+  return 'capsules'
+}
 
 const counts = computed(() =>
   Object.fromEntries(
@@ -179,40 +190,31 @@ const counts = computed(() =>
 
 
 const visible = computed(() => {
-
   let list = props.products.filter(p =>
-
-    // تصنيف القائمة اليسارية
-    (
-      activeCategory.value === 'all' ||
-      getProductType(p) === activeCategory.value
-    ) &&
-
-    // فلتر أنواع المنتجات العلوي
-    (
-      productType.value === 'all' ||
-      getProductType(p) === productType.value
-    ) &&
-
-    // البحث باسم المنتج أو العلامة
-    `${p.name} ${p.brand} ${p.specification}`
-      .toLowerCase()
+    (activeCategory.value === 'all' || getProductType(p) === activeCategory.value) &&
+    (productType.value === 'all' || getProductType(p) === productType.value) &&
+    `${p.name} ${p.brand} ${p.specification}`.toLowerCase()
       .includes(term.value.trim().toLowerCase())
-
   )
-
-  // ترتيب المنتجات
-  if (sortBy.value !== 'featured') {
-
-    list = [...list].sort((a, b) =>
-      sortBy.value === 'az'
-        ? a.name.localeCompare(b.name)
-        : b.name.localeCompare(a.name)
-    )
-
+  if (sortBy.value === 'az' || sortBy.value === 'za') {
+    list = [...list].sort((a, b) => sortBy.value === 'az'
+      ? a.name.localeCompare(b.name) : b.name.localeCompare(a.name))
   }
-
   return list
+})
+
+// On All Products, create visually separated, consecutive product families.
+// Each product belongs to exactly one family; no duplication.
+const visibleGroups = computed(() => {
+  if (sortBy.value !== 'featured' || activeCategory.value !== 'all' || productType.value !== 'all') {
+    return visible.value.length ? [{ id:'sorted', label:'', items: visible.value }] : []
+  }
+  return displayGroups.map(type => ({
+    id: type.id,
+    label: type[props.lang] || type.en,
+    items: visible.value.filter(p => getProductGroup(p) === type.id)
+      .sort((a,b) => a.name.localeCompare(b.name))
+  })).filter(group => group.items.length)
 })
 
 function chooseCategory(category) {
@@ -248,7 +250,7 @@ watch(() => route.query.category, () => { mobileFilters.value=false })
 
   <span class="pc-meta-dot"></span>
 
-  {{ productTypes.length }} {{ ui.browse }}
+  {{ productTypes.filter(t => counts[t.id] > 0).length }} {{ ui.browse }}
 </div>
         </div>
         <div class="pc-hero-art" aria-hidden="true">
@@ -264,11 +266,11 @@ watch(() => route.query.category, () => { mobileFilters.value=false })
         <div class="pc-search"><Search :size="20"/><input v-model="term" :placeholder="ui.search" type="search" /></div>
 <select v-model="productType" class="pc-select" :aria-label="ui.filter">
   <option value="all">
-    {{ lang === 'ar' ? 'جميع أنواع المنتجات' : lang === 'tr' ? 'Tüm Ürün Türleri' : 'All Product Types' }}
+    {{ lang === 'ar' ? 'جميع التصنيفات' : lang === 'tr' ? 'Tüm Kategoriler' : 'All Categories' }}
   </option>
 
   <option
-    v-for="type in productTypes"
+    v-for="type in productTypes.filter(t => counts[t.id] > 0)"
     :key="type.id"
     :value="type.id"
   >
@@ -289,7 +291,7 @@ watch(() => route.query.category, () => { mobileFilters.value=false })
           </button>
        
 <button
-  v-for="c in productTypes"
+  v-for="c in productTypes.filter(t => counts[t.id] > 0)"
   :key="c.id"
   type="button"
   class="pc-category"
@@ -321,8 +323,14 @@ watch(() => route.query.category, () => { mobileFilters.value=false })
             </div>
             <span class="pc-results-number">{{visible.length}} {{ui.results}}</span>
           </div>
-          <div v-if="visible.length" class="pc-grid">
-            <article v-for="p in visible" :key="p.id" class="pc-card">
+          <div v-if="visible.length" class="pc-group-collection">
+            <section v-for="group in visibleGroups" :key="group.id" class="pc-product-group">
+              <div v-if="group.label" class="pc-group-heading">
+                <h3>{{ group.label }}</h3>
+                <span>{{ group.items.length }} {{ ui.results }}</span>
+              </div>
+              <div class="pc-grid">
+            <article v-for="p in group.items" :key="p.id" class="pc-card">
               <RouterLink :to="`/products/${p.slug}`" class="pc-card-media" :aria-label="p.name">
                 <img :src="asset(p.image)" :alt="p.name" loading="lazy"/>
                 <span class="pc-card-arrow"><ArrowUpRight :size="18"/></span>
@@ -360,6 +368,8 @@ watch(() => route.query.category, () => { mobileFilters.value=false })
 
               </div>
             </article>
+              </div>
+            </section>
           </div>
           <div v-else class="pc-empty">
             <PackageCheck :size="40" :stroke-width="1.3"/>
@@ -374,6 +384,13 @@ watch(() => route.query.category, () => { mobileFilters.value=false })
 </template>
 
 <style scoped>
+/* Product families on All Products: preserves original cards and controls. */
+.pc-group-collection { display:flex; flex-direction:column; gap:38px; }
+.pc-product-group { min-width:0; }
+.pc-group-heading { display:flex; align-items:baseline; justify-content:space-between; gap:12px; border-bottom:1px solid #dce8df; margin:0 0 18px; padding-bottom:12px; }
+.pc-group-heading h3 { margin:0; font:500 clamp(21px,2.2vw,29px) Georgia,serif; color:#174837; }
+.pc-group-heading span { font-size:11px; white-space:nowrap; color:#748b7b; }
+
 /* Hero photo for the Products page; the asset() prop preserves the Vite base URL. */
 .pc-page .pc-hero--image {
   position: relative;
