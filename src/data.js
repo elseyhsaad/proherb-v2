@@ -1077,6 +1077,21 @@ const sportsProducts250to265 = [
   }
 ]
 
+// New syrup product — supply original p266.webp in public/products/.
+const syrupProduct266 = {
+  id: 266,
+  name: 'Argvit Mega',
+  brand: 'PROHERB',
+  category: 'Kids & Family',
+  specification: 'Multivitamin & Mineral Syrup for Kids · 150 ml',
+  categoryId: 'syrup',
+  productType: 'syrups',
+  reviewNeeded: false,
+  color: '#b33e3e',
+  image: '/products/p266.webp',
+  slug: 'argvit-mega-266'
+}
+
 const removedProductIds = [22, 32, 34, 35, 36, 38, 104]
 export const products = [
   ...entries.map((e, i) => ({
@@ -1096,7 +1111,8 @@ export const products = [
     image: `/products/p${String(p.id).padStart(2, '0')}.webp`
   })),
   ...newProducts131to248,
-  ...sportsProducts250to265
+  ...sportsProducts250to265,
+  syrupProduct266
 ].filter(p => !removedProductIds.includes(p.id))
 
 export const categories = [

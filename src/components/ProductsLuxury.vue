@@ -41,6 +41,7 @@ const displayGroups = [
   {"id": "gummies", "en": "Gummies", "ar": "المنتجات الجيلاتينية", "tr": "Gummy Takviyeler"},
   {"id": "vials-sachets", "en": "Vials & Sachets", "ar": "الأمبولات والأكياس", "tr": "Flakonlar ve Saşeler"},
   {"id": "tablets", "en": "Tablets & Lozenges", "ar": "الأقراص وأقراص المص", "tr": "Tabletler ve Pastiller"},
+  {"id": "lozenges", "en": "Lozenges", "ar": "أقراص المص", "tr": "Pastiller"},
   {"id": "capsules", "en": "Capsules", "ar": "الكبسولات", "tr": "Kapsüller"},
   {"id": "effervescent-powders", "en": "Effervescents & Powders", "ar": "الفوّارات والمساحيق", "tr": "Efervesanlar ve Tozlar"},
   {"id": "herbal-oils", "en": "Herbal Oils", "ar": "الزيوت العشبية", "tr": "Bitkisel Yağlar"},
@@ -63,17 +64,19 @@ const productTypeIds = {
   ],
 
   'vials-sachets': [
-    19,20,31,58,88,105,128
+    19,20,31,58,62,88,105,128
   ],
 
   'effervescent-powders': [
-    14,22,62,86,89,106
+    14,86,89,106
   ],
 
   tablets: [
-    4,13,15,16,21,39,54,55,56,57,
-    63,67,68,69,81,82,97,110,125
+    4,13,15,16,21,39,55,56,57,
+    68,81,82,97,110,125
   ],
+
+  lozenges: [54,63,67,69],
 
   capsules: [
     23,33,43,44,46,60,61,66,
@@ -132,9 +135,15 @@ const categoryOverrides = {
   60: 'tablets',
   61: 'tablets',
   125: 'gummies',
-  89: 'tablets',
-  14: 'tablets',
+  89: 'effervescent-powders',
+  14: 'effervescent-powders',
   173: 'vials-sachets',
+  62: 'vials-sachets',
+  54: 'lozenges',
+  63: 'lozenges',
+  67: 'lozenges',
+  69: 'lozenges',
+  266: 'syrup',
   ...Object.fromEntries(Array.from({ length: 16 }, (_, i) => [250 + i, 'sports-nutrition'])),
 }
 
@@ -236,15 +245,35 @@ const visible = computed(() => {
 
 // On All Products, create visually separated, consecutive product families.
 // Each product belongs to exactly one family; no duplication.
+// Display size hierarchy based on the supplied sports catalog photograph:
+// large pouches, large protein tubs, mid-size tubs, then smaller bottles.
+// This ranks packaging appearance, not a verified physical size measurement.
+
+const sportsPackagingOrder = [
+  254, 255, 256, 260,
+  261, 262, 263, 264,
+  257, 258, 259,
+  250, 251, 252, 253,
+  265
+]
+
+const sportsRank = id => {
+  const i = sportsPackagingOrder.indexOf(Number(id))
+  return i < 0 ? 999 : i
+}
+const orderProducts = (items, type) =>
+  type === 'sports-nutrition'
+    ? [...items].sort((a,b) => sportsRank(a.id) - sportsRank(b.id))
+    : [...items].sort((a,b) => a.name.localeCompare(b.name))
+
 const visibleGroups = computed(() => {
   if (sortBy.value !== 'featured' || activeCategory.value !== 'all' || productType.value !== 'all') {
-    return visible.value.length ? [{ id:'sorted', label:'', items: visible.value }] : []
+    return visible.value.length ? [{ id:'sorted', label:'', items: sortBy.value === 'featured' && (activeCategory.value === 'sports-nutrition' || productType.value === 'sports-nutrition') ? orderProducts(visible.value, 'sports-nutrition') : visible.value }] : []
   }
   return displayGroups.map(type => ({
     id: type.id,
     label: type[props.lang] || type.en,
-    items: visible.value.filter(p => getProductGroup(p) === type.id)
-      .sort((a,b) => a.name.localeCompare(b.name))
+    items: orderProducts(visible.value.filter(p => getProductGroup(p) === type.id), type.id)
   })).filter(group => group.items.length)
 })
 
