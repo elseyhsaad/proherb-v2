@@ -440,6 +440,7 @@ const additionalEntries = [
   color: '#24a6b7',
   productType: 'other'
 },
+
 {
   id: 97,
   name: 'Pro Mentholax',
@@ -447,8 +448,10 @@ const additionalEntries = [
   category: 'Specialized Wellness',
   specification: 'Mentholax Formula',
   color: '#53a449',
-  productType: 'tablets'
+  productType: 'softgels',
+  categoryId: 'softgels'
 },
+
 {
   id: 98,
   name: 'Instant Whitening Lotion',
@@ -530,6 +533,7 @@ const additionalEntries = [
   color: '#60a64f',
   productType: 'powders'
 },
+
 {
   id: 107,
   name: 'Hair Care Spray',
@@ -537,8 +541,10 @@ const additionalEntries = [
   category: 'Beauty & Care',
   specification: 'Hair Care Spray',
   color: '#a38f6c',
-  productType: 'sprays'
+  productType: 'sprays',
+  categoryId: 'ointments-creams'
 },
+
 {
   id: 108,
   name: 'Pro Care',
@@ -761,7 +767,7 @@ const newProducts131to248 = [
   {"id": 135, "name": "D Kids Drops", "category": "Personal Care", "specification": "Vitamin D3 Drops · 20 ml", "categoryId": "drops-spray", "reviewNeeded": true, "brand": "PROHERB", "color": "#176047", "image": "/products/p135.webp", "slug": "d-kids-drops-135"},
   {"id": 136, "name": "O.R.S Plus Powder", "category": "Vitamins & Minerals", "specification": "Oral Rehydration Solution · 10 sachets", "categoryId": "vials-sachets", "reviewNeeded": false, "brand": "PROHERB", "color": "#176047", "image": "/products/p136.webp", "slug": "o-r-s-plus-powder-136"},
   {"id": 137, "name": "Meboscarpro", "category": "Personal Care", "specification": "Topical cream · 30 g", "categoryId": "ointments-creams", "reviewNeeded": true, "brand": "PROHERB", "color": "#176047", "image": "/products/p137.webp", "slug": "meboscarpro-137"},
-  {"id": 138, "name": "Pro-Q10 Liquid", "category": "Kids & Family", "specification": "Coenzyme Q10 · 125 ml", "categoryId": "syrup", "reviewNeeded": false, "brand": "PROHERB", "color": "#176047", "image": "/products/p138.webp", "slug": "pro-q10-liquid-138"},
+  {"id": 138, "name": "Pro-Q10 Liquid", "category": "Kids & Family", "specification": "Coenzyme Q10 · 125 ml", "categoryId": "drops-spray", "reviewNeeded": false, "brand": "PROHERB", "color": "#176047", "image": "/products/p138.webp", "slug": "pro-q10-liquid-138"},
   {"id": 139, "name": "Pro Q10", "category": "Vitamins & Minerals", "specification": "Coenzyme Q10 · Capsules", "categoryId": "softgels", "reviewNeeded": true, "brand": "PROHERB", "color": "#176047", "image": "/products/p139.webp", "slug": "pro-q10-139"},
   {"id": 140, "name": "Pro Vicks Original Ointment", "category": "Personal Care", "specification": "Menthol, Camphor & Eucalyptus Oil", "categoryId": "ointments-creams", "reviewNeeded": false, "brand": "PROHERB", "color": "#176047", "image": "/products/p140.webp", "slug": "pro-vicks-original-ointment-140"},
   {"id": 141, "name": "Pro Clotrimazole", "category": "Personal Care", "specification": "Clotrimazole cream · 20 g", "categoryId": "ointments-creams", "reviewNeeded": false, "brand": "PROHERB", "color": "#176047", "image": "/products/p141.webp", "slug": "pro-clotrimazole-141"},
@@ -874,7 +880,204 @@ const newProducts131to248 = [
   {"id": 248, "name": "Diabetic Control Capsules", "category": "Vitamins & Minerals", "specification": "30 capsules", "categoryId": "capsules", "reviewNeeded": true, "brand": "PROHERB", "color": "#176047", "image": "/products/p248.webp", "slug": "diabetic-control-capsules-248"}
 ]
 
-const removedProductIds = [32, 34, 35, 36, 38]
+
+// Gym/sports products p250–p265. Verify package details against original high-resolution images.
+const sportsProducts250to265 = [
+  {
+    "id": 250,
+    "name": "Gold Standard Whey Isolate",
+    "category": "Sports Nutrition & Fitness",
+    "specification": "Sports nutrition product",
+    "categoryId": "sports-nutrition",
+    "reviewNeeded": true,
+    "brand": "PROHERB",
+    "color": "#202020",
+    "image": "/products/p250.webp",
+    "slug": "gold-standard-whey-isolate-250"
+  },
+  {
+    "id": 251,
+    "name": "Pro Gainer+",
+    "category": "Sports Nutrition & Fitness",
+    "specification": "Sports nutrition product",
+    "categoryId": "sports-nutrition",
+    "reviewNeeded": true,
+    "brand": "PROHERB",
+    "color": "#202020",
+    "image": "/products/p251.webp",
+    "slug": "pro-gainer-251"
+  },
+  {
+    "id": 252,
+    "name": "Mass Gainer",
+    "category": "Sports Nutrition & Fitness",
+    "specification": "Sports nutrition product",
+    "categoryId": "sports-nutrition",
+    "reviewNeeded": true,
+    "brand": "PROHERB",
+    "color": "#202020",
+    "image": "/products/p252.webp",
+    "slug": "mass-gainer-252"
+  },
+  {
+    "id": 253,
+    "name": "Hydrolyzed Whey",
+    "category": "Sports Nutrition & Fitness",
+    "specification": "Sports nutrition product",
+    "categoryId": "sports-nutrition",
+    "reviewNeeded": true,
+    "brand": "PROHERB",
+    "color": "#202020",
+    "image": "/products/p253.webp",
+    "slug": "hydrolyzed-whey-253"
+  },
+  {
+    "id": 254,
+    "name": "Gold Standard Whey Isolate — Jar",
+    "category": "Sports Nutrition & Fitness",
+    "specification": "Sports nutrition product",
+    "categoryId": "sports-nutrition",
+    "reviewNeeded": true,
+    "brand": "PROHERB",
+    "color": "#202020",
+    "image": "/products/p254.webp",
+    "slug": "gold-standard-whey-isolate-jar-254"
+  },
+  {
+    "id": 255,
+    "name": "Pro Gainer++",
+    "category": "Sports Nutrition & Fitness",
+    "specification": "Sports nutrition product",
+    "categoryId": "sports-nutrition",
+    "reviewNeeded": true,
+    "brand": "PROHERB",
+    "color": "#202020",
+    "image": "/products/p255.webp",
+    "slug": "pro-gainer-255"
+  },
+  {
+    "id": 256,
+    "name": "Mass Gainer — Jar",
+    "category": "Sports Nutrition & Fitness",
+    "specification": "Sports nutrition product",
+    "categoryId": "sports-nutrition",
+    "reviewNeeded": true,
+    "brand": "PROHERB",
+    "color": "#202020",
+    "image": "/products/p256.webp",
+    "slug": "mass-gainer-jar-256"
+  },
+  {
+    "id": 257,
+    "name": "Hydroxy Cut",
+    "category": "Sports Nutrition & Fitness",
+    "specification": "Sports nutrition product",
+    "categoryId": "sports-nutrition",
+    "reviewNeeded": true,
+    "brand": "PROHERB",
+    "color": "#202020",
+    "image": "/products/p257.webp",
+    "slug": "hydroxy-cut-257"
+  },
+  {
+    "id": 258,
+    "name": "Extreme Energy",
+    "category": "Sports Nutrition & Fitness",
+    "specification": "Sports nutrition product",
+    "categoryId": "sports-nutrition",
+    "reviewNeeded": true,
+    "brand": "PROHERB",
+    "color": "#202020",
+    "image": "/products/p258.webp",
+    "slug": "extreme-energy-258"
+  },
+  {
+    "id": 259,
+    "name": "Woman Arginine",
+    "category": "Sports Nutrition & Fitness",
+    "specification": "Sports nutrition product",
+    "categoryId": "sports-nutrition",
+    "reviewNeeded": true,
+    "brand": "PROHERB",
+    "color": "#202020",
+    "image": "/products/p259.webp",
+    "slug": "woman-arginine-259"
+  },
+  {
+    "id": 260,
+    "name": "Hydrolyzed Whey — Jar",
+    "category": "Sports Nutrition & Fitness",
+    "specification": "Sports nutrition product",
+    "categoryId": "sports-nutrition",
+    "reviewNeeded": true,
+    "brand": "PROHERB",
+    "color": "#202020",
+    "image": "/products/p260.webp",
+    "slug": "hydrolyzed-whey-jar-260"
+  },
+  {
+    "id": 261,
+    "name": "Creatine Monohydrate",
+    "category": "Sports Nutrition & Fitness",
+    "specification": "Sports nutrition product",
+    "categoryId": "sports-nutrition",
+    "reviewNeeded": true,
+    "brand": "PROHERB",
+    "color": "#202020",
+    "image": "/products/p261.webp",
+    "slug": "creatine-monohydrate-261"
+  },
+  {
+    "id": 262,
+    "name": "Collagen & Glucosamine",
+    "category": "Sports Nutrition & Fitness",
+    "specification": "Sports nutrition product",
+    "categoryId": "sports-nutrition",
+    "reviewNeeded": true,
+    "brand": "PROHERB",
+    "color": "#202020",
+    "image": "/products/p262.webp",
+    "slug": "collagen-glucosamine-262"
+  },
+  {
+    "id": 263,
+    "name": "Arginine & Glutamine",
+    "category": "Sports Nutrition & Fitness",
+    "specification": "Sports nutrition product",
+    "categoryId": "sports-nutrition",
+    "reviewNeeded": true,
+    "brand": "PROHERB",
+    "color": "#202020",
+    "image": "/products/p263.webp",
+    "slug": "arginine-glutamine-263"
+  },
+  {
+    "id": 264,
+    "name": "BCAA Pro+",
+    "category": "Sports Nutrition & Fitness",
+    "specification": "Sports nutrition product",
+    "categoryId": "sports-nutrition",
+    "reviewNeeded": true,
+    "brand": "PROHERB",
+    "color": "#202020",
+    "image": "/products/p264.webp",
+    "slug": "bcaa-pro-264"
+  },
+  {
+    "id": 265,
+    "name": "Pre-Workout",
+    "category": "Sports Nutrition & Fitness",
+    "specification": "Sports nutrition product",
+    "categoryId": "sports-nutrition",
+    "reviewNeeded": true,
+    "brand": "PROHERB",
+    "color": "#202020",
+    "image": "/products/p265.webp",
+    "slug": "pre-workout-265"
+  }
+]
+
+const removedProductIds = [22, 32, 34, 35, 36, 38, 104]
 export const products = [
   ...entries.map((e, i) => ({
     id: i + 1,
@@ -892,7 +1095,8 @@ export const products = [
     slug: `${p.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}-${p.id}`,
     image: `/products/p${String(p.id).padStart(2, '0')}.webp`
   })),
-  ...newProducts131to248
+  ...newProducts131to248,
+  ...sportsProducts250to265
 ].filter(p => !removedProductIds.includes(p.id))
 
 export const categories = [

@@ -47,6 +47,7 @@ const displayGroups = [
   {"id": "ointments-creams", "en": "Ointments, Creams & Gels", "ar": "المراهم والكريمات والجل", "tr": "Merhemler Kremler ve Jeller"},
   {"id": "medical-cosmetics", "en": "Skin, Hair & Personal Care", "ar": "العناية بالبشرة والشعر", "tr": "Cilt Saç ve Kişisel Bakım"},
   {"id": "honey-energetics", "en": "Energy & Other Wellness", "ar": "منتجات الطاقة والعناية الأخرى", "tr": "Enerji ve Diğer Ürünler"},
+  {"id": "sports-nutrition", "en": "Sports Nutrition & Fitness", "ar": "التغذية الرياضية واللياقة البدنية", "tr": "Sporcu Beslenmesi ve Fitness"},
   {"id": "honey", "en": "Honey Products", "ar": "منتجات العسل", "tr": "Bal Ürünleri"},
   {"id": "other", "en": "Other Products", "ar": "منتجات أخرى", "tr": "Diğer Ürünler"}
 ]
@@ -113,7 +114,33 @@ const productTypeLookup = Object.fromEntries(
   )
 )
 
+// Owner-approved corrections. These override automatic guesses from product names.
+const categoryOverrides = {
+  97: 'softgels',
+107: 'ointments-creams',
+  65: 'ointments-creams',
+  198: 'drops-spray',
+  130: 'tablets',
+  124: 'tablets',
+  87: 'gummies',
+  88: 'syrup',
+  105: 'syrup',
+  31: 'vials-sachets',
+  186: 'effervescent-powders',
+  106: 'vials-sachets',
+  120: 'drops-spray',
+  60: 'tablets',
+  61: 'tablets',
+  125: 'gummies',
+  89: 'tablets',
+  14: 'tablets',
+  173: 'vials-sachets',
+  ...Object.fromEntries(Array.from({ length: 16 }, (_, i) => [250 + i, 'sports-nutrition'])),
+}
+
 function getProductGroup(product) {
+  const override = categoryOverrides[Number(product.id)]
+  if (override) return override
   const name = String(product.name || '').toLowerCase()
   const brand = String(product.brand || '').toLowerCase()
   const spec = String(product.specification || '').toLowerCase()
@@ -140,6 +167,9 @@ function getProductGroup(product) {
 // Sidebar and dropdown use the eleven requested categories.
 // All Products uses getProductGroup() independently.
 function getProductType(product) {
+
+  const override = categoryOverrides[Number(product.id)]
+  if (override) return override
   const name = String(product.name || '').toLowerCase()
   const brand = String(product.brand || '').toLowerCase()
   const spec = String(product.specification || '').toLowerCase()
@@ -182,7 +212,7 @@ const counts = computed(() =>
     productTypes.map(c => [
       c.id,
       props.products.filter(
-        p => getProductType(p) === c.id
+        p => ![22, 104].includes(Number(p.id)) && getProductType(p) === c.id
       ).length
     ])
   )
@@ -191,6 +221,7 @@ const counts = computed(() =>
 
 const visible = computed(() => {
   let list = props.products.filter(p =>
+    ![22, 104].includes(Number(p.id)) &&
     (activeCategory.value === 'all' || getProductType(p) === activeCategory.value) &&
     (productType.value === 'all' || getProductType(p) === productType.value) &&
     `${p.name} ${p.brand} ${p.specification}`.toLowerCase()
@@ -246,7 +277,7 @@ watch(() => route.query.category, () => { mobileFilters.value=false })
          <div class="pc-hero-meta">
   <PackageCheck :size="18"/>
 
-  {{ products.length }} {{ ui.results }}
+  {{ products.filter(p => ![22, 104].includes(Number(p.id))).length }} {{ ui.results }}
 
   <span class="pc-meta-dot"></span>
 
@@ -287,7 +318,7 @@ watch(() => route.query.category, () => { mobileFilters.value=false })
         <aside class="pc-sidebar" :class="{'pc-sidebar-open':mobileFilters}">
           <div class="pc-sidebar-title"><span>{{ui.browse}}</span><LayoutGrid :size="17"/></div>
           <button type="button" class="pc-category" :class="{'pc-category-active':activeCategory==='all'}" @click="chooseCategory('all')">
-            <span>{{ui.all}}</span><small>{{products.length}}</small>
+            <span>{{ui.all}}</span><small>{{products.filter(p => ![22, 104].includes(Number(p.id))).length}}</small>
           </button>
        
 <button
