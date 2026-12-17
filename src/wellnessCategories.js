@@ -40,6 +40,7 @@ export const categoryById = Object.fromEntries(
 
 // Owner-authorized placements have priority over automatic recognition.
 const categoryOverrides = {
+  93: 'honey-energetics',
   14: 'effervescent-powders',
   54: 'lozenges', 63: 'lozenges', 67: 'lozenges', 69: 'lozenges',
   62: 'vials-sachets',

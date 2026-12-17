@@ -47,8 +47,8 @@ const displayGroups = [
   {"id": "herbal-oils", "en": "Herbal Oils", "ar": "الزيوت العشبية", "tr": "Bitkisel Yağlar"},
   {"id": "ointments-creams", "en": "Ointments, Creams & Gels", "ar": "المراهم والكريمات والجل", "tr": "Merhemler Kremler ve Jeller"},
   {"id": "medical-cosmetics", "en": "Skin, Hair & Personal Care", "ar": "العناية بالبشرة والشعر", "tr": "Cilt Saç ve Kişisel Bakım"},
-  {"id": "honey-energetics", "en": "Energy & Other Wellness", "ar": "منتجات الطاقة والعناية الأخرى", "tr": "Enerji ve Diğer Ürünler"},
   {"id": "sports-nutrition", "en": "Sports Nutrition & Fitness", "ar": "التغذية الرياضية واللياقة البدنية", "tr": "Sporcu Beslenmesi ve Fitness"},
+  {"id": "honey-energetics", "en": "Energy & Other Wellness", "ar": "منتجات الطاقة والعناية الأخرى", "tr": "Enerji ve Diğer Ürünler"},
   {"id": "honey", "en": "Honey Products", "ar": "منتجات العسل", "tr": "Bal Ürünleri"},
   {"id": "other", "en": "Other Products", "ar": "منتجات أخرى", "tr": "Diğer Ürünler"}
 ]
@@ -119,6 +119,7 @@ const productTypeLookup = Object.fromEntries(
 
 // Owner-approved corrections. These override automatic guesses from product names.
 const categoryOverrides = {
+  93: 'honey-energetics',
   97: 'softgels',
 107: 'ointments-creams',
   65: 'ointments-creams',
@@ -221,7 +222,7 @@ const counts = computed(() =>
     productTypes.map(c => [
       c.id,
       props.products.filter(
-        p => ![22, 104].includes(Number(p.id)) && getProductType(p) === c.id
+        p => ![22, 104, 151].includes(Number(p.id)) && getProductType(p) === c.id
       ).length
     ])
   )
@@ -230,7 +231,7 @@ const counts = computed(() =>
 
 const visible = computed(() => {
   let list = props.products.filter(p =>
-    ![22, 104].includes(Number(p.id)) &&
+    ![22, 104, 151].includes(Number(p.id)) &&
     (activeCategory.value === 'all' || getProductType(p) === activeCategory.value) &&
     (productType.value === 'all' || getProductType(p) === productType.value) &&
     `${p.name} ${p.brand} ${p.specification}`.toLowerCase()
@@ -261,14 +262,28 @@ const sportsRank = id => {
   const i = sportsPackagingOrder.indexOf(Number(id))
   return i < 0 ? 999 : i
 }
-const orderProducts = (items, type) =>
-  type === 'sports-nutrition'
-    ? [...items].sort((a,b) => sportsRank(a.id) - sportsRank(b.id))
-    : [...items].sort((a,b) => a.name.localeCompare(b.name))
+// Keep the two bottles together, followed by the Power Pro box.
+const energyOrder = [92, 93, 50]
+const energyRank = id => {
+  const i = energyOrder.indexOf(Number(id))
+  return i < 0 ? 999 : i
+}
+
+const orderProducts = (items, type) => {
+  if (type === 'sports-nutrition') {
+    return [...items].sort((a, b) => sportsRank(a.id) - sportsRank(b.id))
+  }
+  if (type === 'honey-energetics') {
+    return [...items].sort((a, b) =>
+      energyRank(a.id) - energyRank(b.id) || a.name.localeCompare(b.name)
+    )
+  }
+  return [...items].sort((a, b) => a.name.localeCompare(b.name))
+}
 
 const visibleGroups = computed(() => {
   if (sortBy.value !== 'featured' || activeCategory.value !== 'all' || productType.value !== 'all') {
-    return visible.value.length ? [{ id:'sorted', label:'', items: sortBy.value === 'featured' && (activeCategory.value === 'sports-nutrition' || productType.value === 'sports-nutrition') ? orderProducts(visible.value, 'sports-nutrition') : visible.value }] : []
+    return visible.value.length ? [{ id:'sorted', label:'', items: sortBy.value === 'featured' && ['sports-nutrition', 'honey-energetics'].includes(activeCategory.value !== 'all' ? activeCategory.value : productType.value) ? orderProducts(visible.value, activeCategory.value !== 'all' ? activeCategory.value : productType.value) : visible.value }] : []
   }
   return displayGroups.map(type => ({
     id: type.id,
@@ -306,7 +321,7 @@ watch(() => route.query.category, () => { mobileFilters.value=false })
          <div class="pc-hero-meta">
   <PackageCheck :size="18"/>
 
-  {{ products.filter(p => ![22, 104].includes(Number(p.id))).length }} {{ ui.results }}
+  {{ products.filter(p => ![22, 104, 151].includes(Number(p.id))).length }} {{ ui.results }}
 
   <span class="pc-meta-dot"></span>
 
@@ -347,7 +362,7 @@ watch(() => route.query.category, () => { mobileFilters.value=false })
         <aside class="pc-sidebar" :class="{'pc-sidebar-open':mobileFilters}">
           <div class="pc-sidebar-title"><span>{{ui.browse}}</span><LayoutGrid :size="17"/></div>
           <button type="button" class="pc-category" :class="{'pc-category-active':activeCategory==='all'}" @click="chooseCategory('all')">
-            <span>{{ui.all}}</span><small>{{products.filter(p => ![22, 104].includes(Number(p.id))).length}}</small>
+            <span>{{ui.all}}</span><small>{{products.filter(p => ![22, 104, 151].includes(Number(p.id))).length}}</small>
           </button>
        
 <button
