@@ -1,3 +1,5 @@
+import { productContent } from './productContent'
+
 export const brands = ['PROHERB','Pro Thera','Pro Active','Pro Like','Pro LYT','Pro Mask','Pro Muscle','Pro Red','Pro Scrub','Pro Shefa','Pro Slim','Pro Soft','Pro Spano','Pro Thera Power','Pro Vicks','Pro ZN','Pro Energy','Pro Fresh','PRP Herbal','Pro Med','Pro Collagene','Pro Honey','Pro Vit']
 // All 53 user-supplied pictures, retained in their original sending order.
 const entries = [
@@ -1091,7 +1093,7 @@ const syrupProduct266 = {
   slug: 'argvit-mega-266'
 }
 
-const removedProductIds = [22, 32, 34, 35, 36, 38, 104]
+const removedProductIds = [22, 32, 34, 35, 36, 38, 104, 151]
 export const products = [
   ...entries.map((e, i) => ({
     id: i + 1,
@@ -1112,7 +1114,15 @@ export const products = [
   ...newProducts131to248,
   ...sportsProducts250to265,
   syrupProduct266
-].filter(p => !removedProductIds.includes(p.id))
+] .filter(p => !removedProductIds.includes(p.id))
+  .map(p => ({
+    ...p,
+    descriptionTitleAr: productContent[p.id]?.descriptionTitleAr || '',
+    descriptionAr: productContent[p.id]?.descriptionAr || '',
+    descriptionEn: productContent[p.id]?.descriptionEn || '',
+    descriptionTr: productContent[p.id]?.descriptionTr || '',
+    formulation: productContent[p.id]?.formulation || ''
+  }))
 
 export const categories = [
   'All products',
