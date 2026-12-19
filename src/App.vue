@@ -2,11 +2,14 @@
 import ProductDetailsContent from './components/ProductDetailsContent.vue'
 import {ref,computed,watch,onMounted,onUnmounted} from 'vue'
 import {RouterLink,useRoute,useRouter} from 'vue-router'
-import {ArrowRight,ArrowUpRight,ChevronDown,Menu,X,Globe2,CalendarDays,ChartNoAxesColumnIncreasing,Layers3,Leaf,FlaskConical,ShieldCheck,Package,HeartPulse,Instagram,Facebook,Linkedin,Youtube,Mail,MapPin,Phone,MessageCircle,Dumbbell,Baby,Flower2,Pill,Droplets,Search,Check,Copy,ArrowLeft,MoveDown,Play,Send} from 'lucide-vue-next'
+import {ArrowRight,ArrowUpRight,ChevronDown,Menu,X,Globe2,CalendarDays,ChartNoAxesColumnIncreasing,Layers3,Leaf,FlaskConical,ShieldCheck,Package,HeartPulse,Instagram,Facebook,Linkedin,Youtube,Mail,MapPin,Phone,MessageCircle,Dumbbell,Baby,Flower2,Pill,Droplets,Search,Check,Copy,ArrowLeft,MoveDown,Play,Send,Grid2X2,SprayCan,GlassWater,Candy,CircleDot,HandHeart,Sparkles,Tablet,Boxes} from 'lucide-vue-next'
 import {products,brands,categories} from './data'
 import AboutLuxury from './components/AboutLuxury.vue'
+import PortfolioWideSlider from './components/PortfolioWideSlider.vue'
 import ExperienceLuxury from './components/ExperienceLuxury.vue'
 import ProductsLuxury from './components/ProductsLuxury.vue'
+import HomeDiscovery from './components/HomeDiscovery.vue'
+import MedicationCategoryIcon from './components/MedicationCategoryIcon.vue'
 import { wellnessCategories } from './wellnessCategories'
 import './products-luxury.css'
 const asset = (path) => {
@@ -16,6 +19,56 @@ const asset = (path) => {
 
 const flagsOpen = ref(false)
 const productsMenuOpen = ref(false)
+const mobileProductsOpen = ref(false)
+const productsNavRef = ref(null)
+const mobileNavRef = ref(null)
+// Icons and color themes only: all links and localized names come from wellnessCategories.
+const categoryStyle = [
+  { icon: Droplets, color: '#C17A33', bg: '#FFF1DF' },
+  { icon: SprayCan, color: '#347BA8', bg: '#E6F2FC' },
+  { icon: FlaskConical, color: '#8A62B5', bg: '#F0EAF9' },
+  { icon: GlassWater, color: '#228D87', bg: '#E3F5F0' },
+  { icon: Pill, color: '#B85A77', bg: '#FCE9EF' }, // Tablets: custom scored round pill icon below
+  { icon: Candy, color: '#C37D43', bg: '#FFF0E5' },
+  { icon: Pill, color: '#6975B7', bg: '#E9EDFC' }, // Capsules: custom two-tone capsule icon below
+  { icon: CircleDot, color: '#9E852F', bg: '#F9F1D8' }, // Softgels: custom 3 gel ovals icon below
+  { icon: HandHeart, color: '#AD638F', bg: '#F7E8F2' },
+  { icon: Sparkles, color: '#B76A59', bg: '#FAE9E7' },
+  { icon: HeartPulse, color: '#B78B28', bg: '#FFF3D6' },
+  { icon: Leaf, color: '#4D8A66', bg: '#EAF5E9' },
+  { icon: Sparkles, color: '#8464BB', bg: '#EFE9F9' },
+  { icon: Dumbbell, color: '#526D84', bg: '#E7EDF3' },
+  { icon: Boxes, color: '#527B72', bg: '#E5F2ED' },
+]
+const allProductsStyle = { icon: Grid2X2, color: '#24755F', bg: '#E8F4EE' }
+const styleForCategory = (index, category) => {
+  if (category?.id === 'sport' || category?.id === 'sports-nutrition' || /sports? nutrition|fitness|sport/i.test(category?.en || '')) {
+    return { icon: Dumbbell, color: '#8464BB', bg: '#EFE9F9' }
+  }
+  return categoryStyle[index % categoryStyle.length]
+}
+function closeProductMenus() {
+  productsMenuOpen.value = false
+  mobileProductsOpen.value = false
+  navOpen.value = false
+}
+function toggleMobileNav() {
+  navOpen.value = !navOpen.value
+  mobileProductsOpen.value = false
+  productsMenuOpen.value = false
+}
+function handleMenuOutside(event) {
+  if (productsMenuOpen.value && !productsNavRef.value?.contains(event.target)) productsMenuOpen.value = false
+  if (navOpen.value && !mobileNavRef.value?.contains(event.target) && !event.target.closest('.menu-toggle')) {
+    navOpen.value = false
+    mobileProductsOpen.value = false
+  }
+}
+function handleMenuEscape(event) {
+  if (event.key === 'Escape') {
+    closeProductMenus()
+  }
+}
 const foundedCount = ref(0)
 const salesCount = ref(0)
 const brandCount = ref(0)
@@ -61,10 +114,14 @@ onMounted(() => {
   // Do not start counting when the home page first opens.
   // Wait for an actual downward scroll and for the stats card to come into view.
   window.addEventListener('scroll', checkStatsOnScroll, { passive: true })
+  document.addEventListener('pointerdown', handleMenuOutside)
+  document.addEventListener('keydown', handleMenuEscape)
 })
 onUnmounted(() => {
   if (counterFrame) cancelAnimationFrame(counterFrame)
   window.removeEventListener('scroll', checkStatsOnScroll)
+  document.removeEventListener('pointerdown', handleMenuOutside)
+  document.removeEventListener('keydown', handleMenuEscape)
 })
 
 const route=useRoute(),router=useRouter()
@@ -95,7 +152,7 @@ const activeProduct=computed(()=>products.find(p=>p.slug===route.params.slug))
 const filtered=computed(()=>products.filter(p=>(categoryFilter.value==='All'||p.category===categoryFilter.value)&&(brandFilter.value==='All'||p.brand===brandFilter.value)&&(`${p.name} ${p.brand} ${p.category}`).toLowerCase().includes(term.value.toLowerCase())))
 const related=computed(()=>products.filter(p=>p.id!==activeProduct.value?.id&&p.category===activeProduct.value?.category).slice(0,4))
 const form=ref({name:'',company:'',country:'',email:'',phone:'',product:'',quantity:'',message:''})
-function setLang(v){lang.value=v;localStorage.setItem('proherb-v2-lang',v)}
+function setLang(v){closeProductMenus();lang.value=v;localStorage.setItem('proherb-v2-lang',v)}
 function goQuote(product=''){form.value.product=product||form.value.product;router.push('/contact')}
 function openCat(cat) {
   const legacyToNew = {
@@ -115,7 +172,7 @@ function prepareEmail(){if(!company.email)return copyInquiry();window.location.h
 function prepareWa(){if(!company.whatsapp)return copyInquiry();window.open(`https://wa.me/${company.whatsapp.replace(/\D/g,'')}?text=${encodeURIComponent(inquiry())}`,'_blank','noopener,noreferrer')}
 async function copyInquiry(){try{await navigator.clipboard.writeText(inquiry());copied.value=true;setTimeout(()=>copied.value=false,2200)}catch(e){window.prompt('Copy your request:',inquiry())}}
 function openFloat(){if(company.whatsapp)window.open(`https://wa.me/${company.whatsapp.replace(/\D/g,'')}`,'_blank','noopener,noreferrer');else goQuote()}
-watch(()=>route.fullPath,()=>{navOpen.value=false;productsMenuOpen.value=false;document.title=`PROHERB | ${route.name==='home'?'The Natural Life':T.value[route.name]||'Products'}`})
+watch(()=>route.fullPath,()=>{closeProductMenus();document.title=`PROHERB | ${route.name==='home'?'The Natural Life':T.value[route.name]||'Products'}`})
 watch(isRTL,v=>{document.documentElement.dir=v?'rtl':'ltr';document.documentElement.lang=lang.value})
 watch(lang,()=>{document.documentElement.lang=lang.value})
 onMounted(()=>{document.documentElement.dir=isRTL.value?'rtl':'ltr';document.documentElement.lang=lang.value})
@@ -129,29 +186,45 @@ onMounted(()=>{document.documentElement.dir=isRTL.value?'rtl':'ltr';document.doc
       <template v-for="[key,path] in menu" :key="key">
         <div
           v-if="key==='products'"
-          class="pc-nav-parent"
+          ref="productsNavRef"
+          class="pc-nav-parent pc-mega-parent"
           @mouseenter="productsMenuOpen = true"
           @mouseleave="productsMenuOpen = false"
-          @focusin="productsMenuOpen = true"
-          @focusout="e => { if (!e.currentTarget.contains(e.relatedTarget)) productsMenuOpen = false }"
         >
-          <RouterLink
-            :to="path"
-            :class="{'nav-active':route.path===path}"
-            @click="productsMenuOpen = false"
-          >{{T[key]}} <ChevronDown :size="13"/></RouterLink>
-          <div
-            class="pc-nav-dropdown"
-            :style="{ display: productsMenuOpen ? undefined : 'none' }"
-          >
-            <RouterLink to="/products" @click="productsMenuOpen = false">{{lang==='ar'?'كل المنتجات':lang==='tr'?'Tüm Ürünler':'All Products'}}</RouterLink>
-            <RouterLink
-              v-for="c in wellnessCategories"
-              :key="c.id"
-              :to="{path:'/products',query:{category:c.id}}"
-              @click="productsMenuOpen = false"
-            >{{c[lang] || c.en}}</RouterLink>
-          </div>
+          <button
+            type="button"
+            class="pc-mega-trigger"
+            :class="{ 'nav-active': route.path==='/products' || productsMenuOpen }"
+            :aria-expanded="productsMenuOpen"
+            aria-controls="pc-mega-panel"
+            @click="productsMenuOpen = !productsMenuOpen"
+          >{{T[key]}} <ChevronDown :size="14" :class="{'pc-chevron-open':productsMenuOpen}" /></button>
+          <Transition name="pc-mega-fade">
+            <div v-if="productsMenuOpen" id="pc-mega-panel" class="pc-nav-dropdown pc-mega-panel" @keydown.esc.stop="productsMenuOpen=false">
+              <div class="pc-mega-head">
+                <div>
+                  <small>PROHERB / {{lang==='ar'?'مجموعات المنتجات':lang==='tr'?'ÜRÜN KOLEKSİYONLARI':'PRODUCT COLLECTIONS'}}</small>
+                  <strong>{{lang==='ar'?'اكتشف منتجاتنا':lang==='tr'?'Ürünlerimizi keşfedin':'Explore our products'}}</strong>
+                </div>
+                <span class="pc-mega-headmark">THE NATURAL LIFE</span>
+              </div>
+              <div class="pc-mega-grid">
+                <RouterLink class="pc-mega-item" to="/products" @click="closeProductMenus" :style="{'--pc-tint':allProductsStyle.bg,'--pc-ink':allProductsStyle.color}">
+                  <span class="pc-mega-icon"><component :is="allProductsStyle.icon" :size="21" :stroke-width="1.75"/></span>
+                  <span class="pc-mega-label">{{lang==='ar'?'كل المنتجات':lang==='tr'?'Tüm Ürünler':'All Products'}}</span>
+                  <ArrowUpRight class="pc-mega-arrow" :size="15" />
+                </RouterLink>
+                <RouterLink v-for="(c,i) in wellnessCategories" :key="c.id" class="pc-mega-item"
+                  :to="{path:'/products',query:{category:c.id}}" @click="closeProductMenus"
+                  :style="{'--pc-tint':styleForCategory(i,c).bg,'--pc-ink':styleForCategory(i,c).color}">
+                  <span class="pc-mega-icon"><MedicationCategoryIcon v-if="i===4 || i===6 || i===7" :kind="i===4 ? 'tablet' : i===6 ? 'capsule' : 'softgel'" :size="24"/><component v-else :is="styleForCategory(i,c).icon" :size="21" :stroke-width="1.75"/></span>
+                  <span class="pc-mega-label">{{c[lang] || c.en}}</span>
+                  <ArrowUpRight class="pc-mega-arrow" :size="15" />
+                </RouterLink>
+              </div>
+              <div class="pc-mega-foot">PROHERB <span>✦</span> THE NATURAL LIFE</div>
+            </div>
+          </Transition>
         </div>
         <RouterLink v-else :to="path" :class="{'nav-active':route.path===path}">{{T[key]}}</RouterLink>
       </template>
@@ -195,8 +268,28 @@ onMounted(()=>{document.documentElement.dir=isRTL.value?'rtl':'ltr';document.doc
   </div>
 </Transition>
 </div>
-<button class="menu-toggle" @click="navOpen=!navOpen" aria-label="Toggle menu"><X v-if="navOpen"/><Menu v-else/></button></div>
-    <nav v-if="navOpen" class="nav-mobile"><RouterLink v-for="[key,path] in menu" :key="key" :to="path">{{T[key]}}</RouterLink><button @click="goQuote()">{{T.quote}}</button></nav>
+<button class="menu-toggle" @click="toggleMobileNav" :aria-expanded="navOpen" aria-label="Toggle menu"><X v-if="navOpen"/><Menu v-else/></button></div>
+    <nav v-if="navOpen" ref="mobileNavRef" class="nav-mobile pc-mobile-nav" aria-label="Mobile navigation">
+      <template v-for="[key,path] in menu" :key="key">
+        <div v-if="key==='products'" class="pc-mobile-products">
+          <button type="button" class="pc-mobile-products-trigger" :aria-expanded="mobileProductsOpen" @click="mobileProductsOpen=!mobileProductsOpen">
+            <span>{{T.products}}</span><ChevronDown :size="18" :class="{'pc-chevron-open':mobileProductsOpen}"/>
+          </button>
+          <div v-if="mobileProductsOpen" class="pc-mobile-grid" :dir="isRTL ? 'rtl' : 'ltr'">
+            <RouterLink class="pc-mobile-cat" to="/products" @click="closeProductMenus" :style="{'--pc-tint':allProductsStyle.bg,'--pc-ink':allProductsStyle.color}">
+              <span class="pc-mobile-icon"><component :is="allProductsStyle.icon" :size="19"/></span><span>{{lang==='ar'?'كل المنتجات':lang==='tr'?'Tüm Ürünler':'All Products'}}</span>
+            </RouterLink>
+            <RouterLink v-for="(c,i) in wellnessCategories" :key="c.id" class="pc-mobile-cat"
+              :to="{path:'/products',query:{category:c.id}}" @click="closeProductMenus"
+              :style="{'--pc-tint':styleForCategory(i,c).bg,'--pc-ink':styleForCategory(i,c).color}">
+              <span class="pc-mobile-icon"><MedicationCategoryIcon v-if="i===4 || i===6 || i===7" :kind="i===4 ? 'tablet' : i===6 ? 'capsule' : 'softgel'" :size="23"/><component v-else :is="styleForCategory(i,c).icon" :size="19"/></span><span>{{c[lang] || c.en}}</span>
+            </RouterLink>
+          </div>
+        </div>
+        <RouterLink v-else :to="path" @click="closeProductMenus">{{T[key]}}</RouterLink>
+      </template>
+      <button type="button" @click="closeProductMenus();goQuote()">{{T.quote}}</button>
+    </nav>
   </header>
   <main>
     <template v-if="route.name==='home'">
@@ -254,6 +347,10 @@ onMounted(()=>{document.documentElement.dir=isRTL.value?'rtl':'ltr';document.doc
       </section>
 
      
+    <PortfolioWideSlider :lang="lang" :asset="asset" />
+
+<HomeDiscovery mode="discover" :lang="lang" :products="products" :asset="asset" />
+
       <section class="ph-editorial container section-space">
         
 <div class="ph-editorial-photo">
@@ -276,29 +373,8 @@ onMounted(()=>{document.documentElement.dir=isRTL.value?'rtl':'ltr';document.doc
           <RouterLink to="/about" class="outline-gold">{{T.aboutMore}} <ArrowRight :size="17"/></RouterLink>
         </div>
       </section>
-      <section class="ph-expertise section-space">
-        <div class="container">
-          <div class="section-kicker"><span class="gold-line"></span>{{lang==='ar'?'ما الذي نقدمه':lang==='tr'?'UZMANLIK ALANLARIMIZ':'OUR EXPERTISE'}}</div>
-          <div class="ph-expertise-head"><h2>{{lang==='ar'?'محفظة متكاملة لاحتياجات الأسواق المختلفة':lang==='tr'?'Farklı Pazarlara Uygun Kapsamlı Portföy':'A Diverse Portfolio. One Trusted Partner.'}}</h2><p>{{lang==='ar'?'من الفيتامينات والزيوت الطبيعية إلى منتجات الأطفال والجمال والعناية، نعمل على تقديم خيارات متنوعة لشركائنا.':lang==='tr'?'Vitamin, bitkisel yağ, çocuk ürünleri ve kişisel bakım alanlarında geniş bir portföy.':'From daily nutrition and botanical oils to children’s products, personal care and specialist wellness lines.'}}</p></div>
-          <div class="ph-expertise-grid">
-            <article><span class="ph-card-number">01 / NUTRITION</span><Pill :size="30" :stroke-width="1.4"/><h3>{{lang==='ar'?'فيتامينات ومكملات':lang==='tr'?'Vitamin ve Takviyeler':'Vitamins & Supplements'}}</h3><p>{{lang==='ar'?'منتجات متنوعة بأشكال وعبوات متعددة.':lang==='tr'?'Farklı formlarda çeşitli ürünler.':'A broad selection of formats for evolving consumer preferences.'}}</p><button @click="openCat('Vitamins & Minerals')">{{T.explore}} <ArrowUpRight :size="16"/></button></article>
-            <article><span class="ph-card-number">02 / BOTANICAL</span><Leaf :size="30" :stroke-width="1.4"/><h3>{{lang==='ar'?'زيوت ومستخلصات طبيعية':lang==='tr'?'Bitkisel Yağlar':'Herbal Oils & Botanicals'}}</h3><p>{{lang==='ar'?'مجموعة من الزيوت والمنتجات المستوحاة من الطبيعة.':lang==='tr'?'Doğadan ilham alan yağlar.':'Nature-inspired formulations across the wellness portfolio.'}}</p><button @click="openCat('Herbal Oils')">{{T.explore}} <ArrowUpRight :size="16"/></button></article>
-            <article><span class="ph-card-number">03 / WELLNESS</span><HeartPulse :size="30" :stroke-width="1.4"/><h3>{{lang==='ar'?'الجمال والعناية اليومية':lang==='tr'?'Güzellik ve Bakım':'Beauty & Personal Care'}}</h3><p>{{lang==='ar'?'منتجات للشعر والبشرة والعناية الشخصية.':lang==='tr'?'Saç, cilt ve kişisel bakım ürünleri.':'Thoughtful lines spanning skincare, hair care and everyday wellbeing.'}}</p><button @click="openCat('Beauty & Care')">{{T.explore}} <ArrowUpRight :size="16"/></button></article>
-          </div>
-        </div>
-      </section>
-      <section class="categories-section container section-space"><div class="section-top"><div><div class="section-kicker"><span class="gold-line"></span>{{T.catSmall}}</div><h2>{{T.catTitle}}</h2></div><button @click="openCat('All')" class="subtle-link">{{T.allCategories}} <ArrowRight :size="17"/></button></div><div class="pc-home-select">
-        <select v-model="homeCategory" @change="browseHomeCategory" :aria-label="lang==='ar'?'اختر التصنيف':lang==='tr'?'Kategori seçin':'Choose product category'">
-          <option value="all">{{lang==='ar'?'اختر التصنيف أو تصفح كل المنتجات':lang==='tr'?'Kategori seçin veya tüm ürünlere bakın':'Choose a category or explore all products'}}</option>
-          <option v-for="c in wellnessCategories" :key="c.id" :value="c.id">{{c[lang] || c.en}}</option>
-        </select>
-        <span>{{lang==='ar'?'اختر فئة لتنتقل مباشرةً إلى منتجاتها':lang==='tr'?'Kategoriye göre ürünleri keşfedin':'Select a category to discover matching products'}}</span>
-      </div>
-      <div class="category-grid"><button class="category-card" v-for="tile in tiles" :key="tile.title" @click="openCat(tile.category)"><component :is="tile.icon" :size="28" :stroke-width="1.4" class="category-icon"/><h3>{{tile.title}}</h3><div class="category-photo"><img
-  :src="asset(`/products/p${String(tile.image).padStart(2, '0')}.webp`)"
-  :alt="tile.title"
-  loading="lazy"
-/></div><span class="category-arrow"><ArrowUpRight :size="17"/></span></button></div></section>
+      <HomeDiscovery mode="insights" :lang="lang" :products="products" :asset="asset" />
+
       <section class="markets-band"><div class="container markets-inner"><div class="market-name"><div class="section-kicker">{{T.marketsSmall}}</div><h2>{{T.marketsTitle}}</h2></div><div class="markets-list"><div v-for="[name,iso] in markets" :key="iso"><Globe2 :size="23" stroke-width="1.4"/><span>{{name}}</span></div></div></div></section>
       <section class="home-cta"><div class="container home-cta-inner"><div><div class="section-kicker"><span class="gold-line"></span>PROHERB / PARTNERSHIPS</div><h2>{{T.ctaTitle}}</h2><p>{{T.ctaCopy}}</p></div><button @click="goQuote()" class="green-button">{{T.start}} <ArrowUpRight :size="18"/></button></div></section>
     </template>
@@ -556,5 +632,49 @@ onMounted(()=>{document.documentElement.dir=isRTL.value?'rtl':'ltr';document.doc
   .ph-brand-family__viewport { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
   .ph-brand-family__group:nth-child(2) { display: none; }
 }
+
+
+
+/* PROHERB premium responsive mega menu: desktop + touch navigation */
+.pc-mega-parent { position:static!important; display:flex; align-items:center; height:100%; }
+.pc-mega-trigger { height:100%; display:flex; align-items:center; gap:7px; padding:0; border:0; background:transparent; color:#183d36; font-size:13px; font-weight:700; cursor:pointer; }
+.pc-mega-trigger svg, .pc-mobile-products-trigger svg { transition:transform .24s ease; }
+.pc-chevron-open { transform:rotate(180deg); }
+.pc-mega-trigger:hover,.pc-mega-trigger.nav-active { color:#9b7634; }
+.site-header .pc-mega-panel.pc-nav-dropdown { position:absolute!important; z-index:100; display:block!important; top:calc(100% - 2px)!important; left:50%!important; right:auto!important; width:min(1050px, calc(100vw - 46px))!important; max-width:none!important; max-height:min(78vh, 780px)!important; overflow-y:auto!important; transform:translateX(-50%)!important; margin:0!important; padding:24px!important; background:#fff!important; border:1px solid #e1e9e3!important; border-radius:0 0 22px 22px!important; box-shadow:0 24px 70px rgba(4,45,33,.17)!important; opacity:1!important; visibility:visible!important; pointer-events:auto!important; }
+.pc-mega-head { display:flex; justify-content:space-between; gap:16px; align-items:center; padding:0 3px 19px; border-bottom:1px solid #e8eee8; margin-bottom:17px; }
+.pc-mega-head div { display:flex; flex-direction:column; gap:6px; }
+.pc-mega-head small { color:#ae8e58; font-size:10px; font-weight:800; letter-spacing:.14em; }
+.pc-mega-head strong { color:#153e32; font-family:'Playfair Display',Georgia,serif; font-size:clamp(24px,2.4vw,32px); font-weight:600; }
+.pc-mega-headmark { font-size:10px; color:#9bab9f; letter-spacing:.18em; white-space:nowrap; }
+.pc-mega-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:11px; }
+.site-header .pc-mega-panel .pc-mega-item { height:auto!important; min-height:69px; display:flex!important; flex-direction:row!important; gap:11px; align-items:center; padding:11px 12px!important; border:1px solid color-mix(in srgb,var(--pc-ink) 14%,white)!important; border-radius:13px!important; color:#254338!important; background:var(--pc-tint)!important; font-size:12px!important; line-height:1.4!important; font-weight:750!important; text-align:start; transition:transform .22s ease,box-shadow .22s ease,filter .22s ease; }
+.site-header .pc-mega-panel .pc-mega-item::after { display:none!important; }
+.site-header .pc-mega-panel .pc-mega-item:hover,.site-header .pc-mega-panel .pc-mega-item:focus-visible { transform:translateY(-3px); filter:saturate(1.13); box-shadow:0 9px 24px rgba(12,52,39,.11); outline:none; }
+.pc-mega-icon { display:grid; place-items:center; background:rgba(255,255,255,.78); border-radius:10px; height:43px; width:43px; flex:none; color:var(--pc-ink); }
+.pc-mega-label { min-width:0; flex:1; }
+.pc-mega-arrow { color:var(--pc-ink); opacity:.6; flex:none; transition:transform .2s; }
+.pc-mega-item:hover .pc-mega-arrow { transform:translate(2px,-2px); }
+.pc-mega-foot { text-align:center; font-size:10px; color:#91a39a; letter-spacing:.16em; margin-top:19px; }
+.pc-mega-foot span { color:#c29a54; }
+.pc-mega-fade-enter-active,.pc-mega-fade-leave-active { transition:opacity .18s ease,translate .18s ease; }
+.pc-mega-fade-enter-from,.pc-mega-fade-leave-to { opacity:0; translate:0 -8px; }
+/* Mobile/tablet: Products is a true accordion, not an instant navigation link. */
+@media(max-width:900px) {
+  .site-header .pc-mobile-nav.nav-mobile { display:flex; flex-direction:column; gap:11px; top:76px; padding:20px; max-height:calc(100dvh - 76px); overflow-y:auto; overscroll-behavior:contain; z-index:80; }
+  .pc-mobile-products { width:100%; }
+  .pc-mobile-products-trigger { display:flex; justify-content:space-between; align-items:center; width:100%; background:#f0f6f2!important; border:1px solid #d9e7dc!important; border-radius:12px; padding:14px 15px!important; font-weight:800; color:#163f34; text-align:start; }
+  .pc-mobile-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; padding:12px 0 5px; }
+  .pc-mobile-nav .pc-mobile-cat { display:flex; align-items:center; gap:9px; border:1px solid #e0e9e1; border-radius:11px; padding:10px!important; background:var(--pc-tint)!important; color:#234137!important; font-weight:750!important; font-size:12px; line-height:1.35; min-height:65px; white-space:normal; }
+  .pc-mobile-icon { height:35px; width:35px; border-radius:9px; display:grid; place-items:center; flex:none; background:#ffffffc8; color:var(--pc-ink); }
+  .pc-mobile-cat:active { transform:scale(.98); }
+}
+@media(max-width:480px) {
+  .site-header .pc-mobile-nav.nav-mobile { padding:14px; gap:12px; }
+  .pc-mobile-grid { gap:7px; }
+  .pc-mobile-nav .pc-mobile-cat { font-size:11px; gap:7px; padding:8px!important; min-height:62px; }
+  .pc-mobile-icon { width:30px; height:33px; }
+}
+@media(prefers-reduced-motion:reduce) { .pc-mega-item,.pc-chevron-open,.pc-mega-fade-enter-active,.pc-mega-fade-leave-active { transition:none!important; } }
 
 </style>
