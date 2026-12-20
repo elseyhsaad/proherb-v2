@@ -301,6 +301,15 @@ onMounted(()=>{document.documentElement.dir=isRTL.value?'rtl':'ltr';document.doc
       <button type="button" @click="closeProductMenus();goQuote()">{{T.quote}}</button>
     </nav>
   </header>
+  <!-- Soft-focus backdrop when the Products mega menu is open. -->
+  <Transition name="pc-backdrop-fade">
+    <div
+      v-if="productsMenuOpen || (navOpen && mobileProductsOpen)"
+      class="pc-menu-backdrop"
+      aria-hidden="true"
+      @click="closeProductMenus"
+    ></div>
+  </Transition>
   <main>
     <template v-if="route.name==='home'">
       <section class="ph-video-hero" aria-label="PROHERB introduction">
@@ -696,5 +705,35 @@ animation: ph-brand-marquee 95s linear infinite;
   .pc-mobile-icon { width:30px; height:33px; }
 }
 @media(prefers-reduced-motion:reduce) { .pc-mega-item,.pc-chevron-open,.pc-mega-fade-enter-active,.pc-mega-fade-leave-active { transition:none!important; } }
+
+
+/* Products menu: blur the page behind the open menu, never the menu itself. */
+.site-shell > .site-header {
+  z-index: 1001;
+}
+.pc-menu-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(8, 26, 22, .30);
+  -webkit-backdrop-filter: blur(7px);
+  backdrop-filter: blur(7px);
+  cursor: default;
+}
+.pc-backdrop-fade-enter-active,
+.pc-backdrop-fade-leave-active { transition: opacity .25s ease; }
+.pc-backdrop-fade-enter-from,
+.pc-backdrop-fade-leave-to { opacity: 0; }
+@media (max-width: 900px) {
+  .pc-menu-backdrop {
+    background: rgba(8, 26, 22, .26);
+    -webkit-backdrop-filter: blur(5px);
+    backdrop-filter: blur(5px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pc-backdrop-fade-enter-active,
+  .pc-backdrop-fade-leave-active { transition: none; }
+}
 
 </style>
