@@ -11,7 +11,7 @@ export const wellnessCategories = [
   { id: 'ointments-creams', en: 'Ointment & Creams', ar: 'المراهم والكريمات', tr: 'Merhemler ve Kremler' },
   { id: 'gummies', en: 'Gummies', ar: 'الحلوى الجيلاتينية', tr: 'Çiğnenebilir Jel Takviyeler' },
   { id: 'honey-energetics', en: 'Honey & Energetics', ar: 'العسل ومنتجات الطاقة', tr: 'Bal ve Enerji Ürünleri' },
-  { id: 'medical-cosmetics', en: 'Medical Cosmetics', ar: 'مستحضرات التجميل الطبية', tr: 'Medikal Kozmetik' },
+  { id: 'medical-cosmetics', en: 'Derma Cosmetics', ar: 'مستحضرات العناية بالبشرة', tr: 'Derma Kozmetik' },
   { id: 'sports-nutrition', en: 'Sports Nutrition & Fitness', ar: 'التغذية الرياضية واللياقة البدنية', tr: 'Sporcu Beslenmesi ve Fitness' }
 ]
 export const labelForCategory = (id, lang = 'en') =>
