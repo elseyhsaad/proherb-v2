@@ -14,18 +14,16 @@ export const wellnessCategories = [
   { id: 'medical-cosmetics', en: 'Medical Cosmetics', ar: 'مستحضرات التجميل الطبية', tr: 'Medikal Kozmetik' },
   { id: 'sports-nutrition', en: 'Sports Nutrition & Fitness', ar: 'التغذية الرياضية واللياقة البدنية', tr: 'Sporcu Beslenmesi ve Fitness' }
 ]
-
 export const labelForCategory = (id, lang = 'en') =>
   wellnessCategories.find(c => c.id === id)?.[lang] ||
   wellnessCategories.find(c => c.id === id)?.en || id
-
 const legacyGroups = {
   syrup: [5,6,7,8,9,10,11,12,116,266],
   'drops-spray': [18,37,48,51,65,79,83,99,107,113,119,127],
   'vials-sachets': [19,20,31,58,88,105,128],
   'effervescent-powders': [14,62,86,89,106],
   tablets: [4,13,15,16,21,39,55,56,57,68,81,82,97,110,125],
-  lozenges: [54,63,67,69],
+  lozenges: [54,63,67,69,...Array.from({length:11},(_,i)=>267+i)],
   capsules: [23,33,43,44,46,60,61,66,80,90,91,94,111,112,114,120,122,124,126,130],
   softgels: [1,2,3,17,52,53,84,95,103,115],
   'ointments-creams': [45,50,76,78,85,96,98,100,108,109,118,129],
@@ -37,7 +35,6 @@ const legacyGroups = {
 export const categoryById = Object.fromEntries(
   Object.entries(legacyGroups).flatMap(([type, ids]) => ids.map(id => [id, type]))
 )
-
 // Owner-authorized placements have priority over automatic recognition.
 const categoryOverrides = {
   93: 'honey-energetics',
@@ -51,6 +48,7 @@ const categoryOverrides = {
   186: 'effervescent-powders', 106: 'vials-sachets', 120: 'drops-spray',
   60: 'tablets', 61: 'tablets', 125: 'gummies', 173: 'vials-sachets',
   266: 'syrup',
+  ...Object.fromEntries(Array.from({length:11}, (_,i) => [267+i, 'lozenges'])),
   ...Object.fromEntries(Array.from({length:16}, (_,i) => [250+i, 'sports-nutrition']))
 }
 Object.assign(categoryById, categoryOverrides)

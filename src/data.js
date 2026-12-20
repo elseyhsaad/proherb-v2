@@ -1093,6 +1093,153 @@ const syrupProduct266 = {
   slug: 'argvit-mega-266'
 }
 
+// Throat Drops flavours p267–p277. Images supplied separately under public/products/.
+const newThroatDrops267to277 = [
+  {
+    "id": 267,
+    "name": "Throat Drops Strawberry",
+    "brand": "PROHERB",
+    "category": "Specialized Wellness",
+    "specification": "Strawberry · 24 lozenges",
+    "categoryId": "lozenges",
+    "productType": "lozenges",
+    "reviewNeeded": false,
+    "color": "#d75b63",
+    "image": "/products/p267.webp",
+    "slug": "throat-drops-strawberry-267"
+  },
+  {
+    "id": 268,
+    "name": "Throat Drops Blackcurrant",
+    "brand": "PROHERB",
+    "category": "Specialized Wellness",
+    "specification": "Blackcurrant · 24 lozenges",
+    "categoryId": "lozenges",
+    "productType": "lozenges",
+    "reviewNeeded": false,
+    "color": "#834b85",
+    "image": "/products/p268.webp",
+    "slug": "throat-drops-blackcurrant-268"
+  },
+  {
+    "id": 269,
+    "name": "Throat Drops Ginger",
+    "brand": "PROHERB",
+    "category": "Specialized Wellness",
+    "specification": "Ginger · 24 lozenges",
+    "categoryId": "lozenges",
+    "productType": "lozenges",
+    "reviewNeeded": false,
+    "color": "#be994b",
+    "image": "/products/p269.webp",
+    "slug": "throat-drops-ginger-269"
+  },
+  {
+    "id": 270,
+    "name": "Throat Drops Cherry",
+    "brand": "PROHERB",
+    "category": "Specialized Wellness",
+    "specification": "Cherry · 24 lozenges",
+    "categoryId": "lozenges",
+    "productType": "lozenges",
+    "reviewNeeded": false,
+    "color": "#b94650",
+    "image": "/products/p270.webp",
+    "slug": "throat-drops-cherry-270"
+  },
+  {
+    "id": 271,
+    "name": "Throat Drops Echinacea",
+    "brand": "PROHERB",
+    "category": "Specialized Wellness",
+    "specification": "Echinacea · 24 lozenges",
+    "categoryId": "lozenges",
+    "productType": "lozenges",
+    "reviewNeeded": false,
+    "color": "#bb72a5",
+    "image": "/products/p271.webp",
+    "slug": "throat-drops-echinacea-271"
+  },
+  {
+    "id": 272,
+    "name": "Throat Drops Chamomile & Honey",
+    "brand": "PROHERB",
+    "category": "Specialized Wellness",
+    "specification": "Chamomile & Honey · 24 lozenges",
+    "categoryId": "lozenges",
+    "productType": "lozenges",
+    "reviewNeeded": false,
+    "color": "#d6a94c",
+    "image": "/products/p272.webp",
+    "slug": "throat-drops-chamomile-honey-272"
+  },
+  {
+    "id": 273,
+    "name": "Throat Drops Licorice",
+    "brand": "PROHERB",
+    "category": "Specialized Wellness",
+    "specification": "Licorice · 24 lozenges",
+    "categoryId": "lozenges",
+    "productType": "lozenges",
+    "reviewNeeded": false,
+    "color": "#735442",
+    "image": "/products/p273.webp",
+    "slug": "throat-drops-licorice-273"
+  },
+  {
+    "id": 274,
+    "name": "Throat Drops Thyme & Honey",
+    "brand": "PROHERB",
+    "category": "Specialized Wellness",
+    "specification": "Thyme & Honey · 24 lozenges",
+    "categoryId": "lozenges",
+    "productType": "lozenges",
+    "reviewNeeded": false,
+    "color": "#9da657",
+    "image": "/products/p274.webp",
+    "slug": "throat-drops-thyme-honey-274"
+  },
+  {
+    "id": 275,
+    "name": "Throat Drops Sage",
+    "brand": "PROHERB",
+    "category": "Specialized Wellness",
+    "specification": "Sage · 24 lozenges",
+    "categoryId": "lozenges",
+    "productType": "lozenges",
+    "reviewNeeded": false,
+    "color": "#759a64",
+    "image": "/products/p275.webp",
+    "slug": "throat-drops-sage-275"
+  },
+  {
+    "id": 276,
+    "name": "Throat Drops Black Elderberry",
+    "brand": "PROHERB",
+    "category": "Specialized Wellness",
+    "specification": "Black Elderberry · 24 lozenges",
+    "categoryId": "lozenges",
+    "productType": "lozenges",
+    "reviewNeeded": false,
+    "color": "#63477f",
+    "image": "/products/p276.webp",
+    "slug": "throat-drops-black-elderberry-276"
+  },
+  {
+    "id": 277,
+    "name": "Throat Drops Lemon & Ginger",
+    "brand": "PROHERB",
+    "category": "Specialized Wellness",
+    "specification": "Lemon & Ginger · 24 lozenges",
+    "categoryId": "lozenges",
+    "productType": "lozenges",
+    "reviewNeeded": false,
+    "color": "#d4b340",
+    "image": "/products/p277.webp",
+    "slug": "throat-drops-lemon-ginger-277"
+  }
+]
+
 const removedProductIds = [22, 32, 34, 35, 36, 38, 104, 151]
 export const products = [
   ...entries.map((e, i) => ({
@@ -1113,7 +1260,8 @@ export const products = [
   })),
   ...newProducts131to248,
   ...sportsProducts250to265,
-  syrupProduct266
+  syrupProduct266,
+  ...newThroatDrops267to277
 ] .filter(p => !removedProductIds.includes(p.id))
   .map(p => ({
     ...p,

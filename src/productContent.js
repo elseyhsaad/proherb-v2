@@ -1765,5 +1765,82 @@ export const productContent = {
     "formulation": "Omega-3; L-arginine; vitamins; minerals; honey and orange flavour.",
     "descriptionEn": "Argvit Mega syrup with listed omega, L-arginine, vitamins and minerals in honey-orange flavor for age-appropriate children's nutrition.",
     "descriptionTr": "Çocukların yaşına uygun beslenmesi için belirtilen omega, L-arjinin, vitamin ve mineralli bal-portakal aromalı Argvit Mega şurubu."
-  }
+  },
+  "267": {
+  "descriptionTitleAr": "أقراص مص بنكهة الفراولة",
+  "descriptionAr": "Throat Drops بنكهة الفراولة، أقراص مص بطابع منعش ومذاق مميز، مناسبة لإضافة لمسة لطيفة إلى روتين العناية بالحلق. عبوة عملية تحتوي على 24 قرص مص.",
+  "formulation": "",
+  "descriptionEn": "Throat Drops Strawberry lozenges offer a pleasant strawberry flavour in a convenient 24-lozenge pack, designed for a refreshing throat-care experience.",
+  "descriptionTr": "Çilek aromalı Throat Drops pastilleri, ferahlatıcı boğaz bakımı deneyimi için 24 pastillik pratik ambalajda sunulur."
+},
+  "268": {
+  "descriptionTitleAr": "أقراص مص بنكهة الكشمش الأسود",
+  "descriptionAr": "Throat Drops بنكهة الكشمش الأسود، أقراص مص بطابع منعش ومذاق مميز، مناسبة لإضافة لمسة لطيفة إلى روتين العناية بالحلق. عبوة عملية تحتوي على 24 قرص مص.",
+  "formulation": "",
+  "descriptionEn": "Throat Drops Blackcurrant lozenges offer a pleasant blackcurrant flavour in a convenient 24-lozenge pack, designed for a refreshing throat-care experience.",
+  "descriptionTr": "Siyah Frenk Üzümü aromalı Throat Drops pastilleri, ferahlatıcı boğaz bakımı deneyimi için 24 pastillik pratik ambalajda sunulur."
+},
+  "269": {
+  "descriptionTitleAr": "أقراص مص بنكهة الزنجبيل",
+  "descriptionAr": "Throat Drops بنكهة الزنجبيل، أقراص مص بطابع منعش ومذاق مميز، مناسبة لإضافة لمسة لطيفة إلى روتين العناية بالحلق. عبوة عملية تحتوي على 24 قرص مص.",
+  "formulation": "",
+  "descriptionEn": "Throat Drops Ginger lozenges offer a pleasant ginger flavour in a convenient 24-lozenge pack, designed for a refreshing throat-care experience.",
+  "descriptionTr": "Zencefil aromalı Throat Drops pastilleri, ferahlatıcı boğaz bakımı deneyimi için 24 pastillik pratik ambalajda sunulur."
+},
+  "270": {
+  "descriptionTitleAr": "أقراص مص بنكهة الكرز",
+  "descriptionAr": "Throat Drops بنكهة الكرز، أقراص مص بطابع منعش ومذاق مميز، مناسبة لإضافة لمسة لطيفة إلى روتين العناية بالحلق. عبوة عملية تحتوي على 24 قرص مص.",
+  "formulation": "",
+  "descriptionEn": "Throat Drops Cherry lozenges offer a pleasant cherry flavour in a convenient 24-lozenge pack, designed for a refreshing throat-care experience.",
+  "descriptionTr": "Kiraz aromalı Throat Drops pastilleri, ferahlatıcı boğaz bakımı deneyimi için 24 pastillik pratik ambalajda sunulur."
+},
+  "271": {
+  "descriptionTitleAr": "أقراص مص بنكهة الإكيناسيا",
+  "descriptionAr": "Throat Drops بنكهة الإكيناسيا، أقراص مص بطابع منعش ومذاق مميز، مناسبة لإضافة لمسة لطيفة إلى روتين العناية بالحلق. عبوة عملية تحتوي على 24 قرص مص.",
+  "formulation": "",
+  "descriptionEn": "Throat Drops Echinacea lozenges offer a pleasant echinacea flavour in a convenient 24-lozenge pack, designed for a refreshing throat-care experience.",
+  "descriptionTr": "Ekinezya aromalı Throat Drops pastilleri, ferahlatıcı boğaz bakımı deneyimi için 24 pastillik pratik ambalajda sunulur."
+},
+  "272": {
+  "descriptionTitleAr": "أقراص مص بنكهة البابونج والعسل",
+  "descriptionAr": "Throat Drops بنكهة البابونج والعسل، أقراص مص بطابع منعش ومذاق مميز، مناسبة لإضافة لمسة لطيفة إلى روتين العناية بالحلق. عبوة عملية تحتوي على 24 قرص مص.",
+  "formulation": "",
+  "descriptionEn": "Throat Drops Chamomile & Honey lozenges offer a pleasant chamomile & honey flavour in a convenient 24-lozenge pack, designed for a refreshing throat-care experience.",
+  "descriptionTr": "Papatya ve Bal aromalı Throat Drops pastilleri, ferahlatıcı boğaz bakımı deneyimi için 24 pastillik pratik ambalajda sunulur."
+},
+  "273": {
+  "descriptionTitleAr": "أقراص مص بنكهة عرق السوس",
+  "descriptionAr": "Throat Drops بنكهة عرق السوس، أقراص مص بطابع منعش ومذاق مميز، مناسبة لإضافة لمسة لطيفة إلى روتين العناية بالحلق. عبوة عملية تحتوي على 24 قرص مص.",
+  "formulation": "",
+  "descriptionEn": "Throat Drops Licorice lozenges offer a pleasant licorice flavour in a convenient 24-lozenge pack, designed for a refreshing throat-care experience.",
+  "descriptionTr": "Meyan Kökü aromalı Throat Drops pastilleri, ferahlatıcı boğaz bakımı deneyimi için 24 pastillik pratik ambalajda sunulur."
+},
+  "274": {
+  "descriptionTitleAr": "أقراص مص بنكهة الزعتر والعسل",
+  "descriptionAr": "Throat Drops بنكهة الزعتر والعسل، أقراص مص بطابع منعش ومذاق مميز، مناسبة لإضافة لمسة لطيفة إلى روتين العناية بالحلق. عبوة عملية تحتوي على 24 قرص مص.",
+  "formulation": "",
+  "descriptionEn": "Throat Drops Thyme & Honey lozenges offer a pleasant thyme & honey flavour in a convenient 24-lozenge pack, designed for a refreshing throat-care experience.",
+  "descriptionTr": "Kekik ve Bal aromalı Throat Drops pastilleri, ferahlatıcı boğaz bakımı deneyimi için 24 pastillik pratik ambalajda sunulur."
+},
+  "275": {
+  "descriptionTitleAr": "أقراص مص بنكهة الميرمية",
+  "descriptionAr": "Throat Drops بنكهة الميرمية، أقراص مص بطابع منعش ومذاق مميز، مناسبة لإضافة لمسة لطيفة إلى روتين العناية بالحلق. عبوة عملية تحتوي على 24 قرص مص.",
+  "formulation": "",
+  "descriptionEn": "Throat Drops Sage lozenges offer a pleasant sage flavour in a convenient 24-lozenge pack, designed for a refreshing throat-care experience.",
+  "descriptionTr": "Adaçayı aromalı Throat Drops pastilleri, ferahlatıcı boğaz bakımı deneyimi için 24 pastillik pratik ambalajda sunulur."
+},
+  "276": {
+  "descriptionTitleAr": "أقراص مص بنكهة البيلسان الأسود",
+  "descriptionAr": "Throat Drops بنكهة البيلسان الأسود، أقراص مص بطابع منعش ومذاق مميز، مناسبة لإضافة لمسة لطيفة إلى روتين العناية بالحلق. عبوة عملية تحتوي على 24 قرص مص.",
+  "formulation": "",
+  "descriptionEn": "Throat Drops Black Elderberry lozenges offer a pleasant black elderberry flavour in a convenient 24-lozenge pack, designed for a refreshing throat-care experience.",
+  "descriptionTr": "Kara Mürver aromalı Throat Drops pastilleri, ferahlatıcı boğaz bakımı deneyimi için 24 pastillik pratik ambalajda sunulur."
+},
+  "277": {
+  "descriptionTitleAr": "أقراص مص بنكهة الليمون والزنجبيل",
+  "descriptionAr": "Throat Drops بنكهة الليمون والزنجبيل، أقراص مص بطابع منعش ومذاق مميز، مناسبة لإضافة لمسة لطيفة إلى روتين العناية بالحلق. عبوة عملية تحتوي على 24 قرص مص.",
+  "formulation": "",
+  "descriptionEn": "Throat Drops Lemon & Ginger lozenges offer a pleasant lemon & ginger flavour in a convenient 24-lozenge pack, designed for a refreshing throat-care experience.",
+  "descriptionTr": "Limon ve Zencefil aromalı Throat Drops pastilleri, ferahlatıcı boğaz bakımı deneyimi için 24 pastillik pratik ambalajda sunulur."
+}
 }

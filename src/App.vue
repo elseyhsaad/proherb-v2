@@ -10,6 +10,7 @@ import ExperienceLuxury from './components/ExperienceLuxury.vue'
 import ProductsLuxury from './components/ProductsLuxury.vue'
 import HomeDiscovery from './components/HomeDiscovery.vue'
 import MedicationCategoryIcon from './components/MedicationCategoryIcon.vue'
+import ProductMenuArtIcon from './components/ProductMenuArtIcon.vue'
 import { wellnessCategories } from './wellnessCategories'
 import './products-luxury.css'
 const asset = (path) => {
@@ -40,6 +41,15 @@ const categoryStyle = [
   { icon: Dumbbell, color: '#526D84', bg: '#E7EDF3' },
   { icon: Boxes, color: '#527B72', bg: '#E5F2ED' },
 ]
+// The four custom menu illustrations are matched by category name/id, not array order.
+const specialMenuIcon = (category) => {
+  const key = `${category?.id || ''} ${category?.en || ''}`.toLowerCase()
+  if (/gumm/.test(key)) return 'gummy'
+  if (/soft[ -]?gel/.test(key)) return 'softgel'
+  if (/honey|energetic/.test(key)) return 'honey'
+  if (/vial|sachet|twist/.test(key)) return 'sachet'
+  return ''
+}
 const allProductsStyle = { icon: Grid2X2, color: '#24755F', bg: '#E8F4EE' }
 const styleForCategory = (index, category) => {
   if (category?.id === 'sport' || category?.id === 'sports-nutrition' || /sports? nutrition|fitness|sport/i.test(category?.en || '')) {
@@ -217,7 +227,7 @@ onMounted(()=>{document.documentElement.dir=isRTL.value?'rtl':'ltr';document.doc
                 <RouterLink v-for="(c,i) in wellnessCategories" :key="c.id" class="pc-mega-item"
                   :to="{path:'/products',query:{category:c.id}}" @click="closeProductMenus"
                   :style="{'--pc-tint':styleForCategory(i,c).bg,'--pc-ink':styleForCategory(i,c).color}">
-                  <span class="pc-mega-icon"><MedicationCategoryIcon v-if="i===4 || i===6 || i===7" :kind="i===4 ? 'tablet' : i===6 ? 'capsule' : 'softgel'" :size="24"/><component v-else :is="styleForCategory(i,c).icon" :size="21" :stroke-width="1.75"/></span>
+                  <span class="pc-mega-icon"><ProductMenuArtIcon v-if="specialMenuIcon(c)" :kind="specialMenuIcon(c)" :size="24"/><MedicationCategoryIcon v-else-if="i===4 || i===6" :kind="i===4 ? 'tablet' : 'capsule'" :size="24"/><component v-else :is="styleForCategory(i,c).icon" :size="21" :stroke-width="1.75"/></span>
                   <span class="pc-mega-label">{{c[lang] || c.en}}</span>
                   <ArrowUpRight class="pc-mega-arrow" :size="15" />
                 </RouterLink>
@@ -282,7 +292,7 @@ onMounted(()=>{document.documentElement.dir=isRTL.value?'rtl':'ltr';document.doc
             <RouterLink v-for="(c,i) in wellnessCategories" :key="c.id" class="pc-mobile-cat"
               :to="{path:'/products',query:{category:c.id}}" @click="closeProductMenus"
               :style="{'--pc-tint':styleForCategory(i,c).bg,'--pc-ink':styleForCategory(i,c).color}">
-              <span class="pc-mobile-icon"><MedicationCategoryIcon v-if="i===4 || i===6 || i===7" :kind="i===4 ? 'tablet' : i===6 ? 'capsule' : 'softgel'" :size="23"/><component v-else :is="styleForCategory(i,c).icon" :size="19"/></span><span>{{c[lang] || c.en}}</span>
+              <span class="pc-mobile-icon"><ProductMenuArtIcon v-if="specialMenuIcon(c)" :kind="specialMenuIcon(c)" :size="23"/><MedicationCategoryIcon v-else-if="i===4 || i===6" :kind="i===4 ? 'tablet' : 'capsule'" :size="23"/><component v-else :is="styleForCategory(i,c).icon" :size="19"/></span><span>{{c[lang] || c.en}}</span>
             </RouterLink>
           </div>
         </div>
@@ -565,11 +575,13 @@ onMounted(()=>{document.documentElement.dir=isRTL.value?'rtl':'ltr';document.doc
 .ph-brand-family__track {
   display: flex;
   width: max-content;
-  animation: ph-brand-marquee 75s linear infinite;
+animation: ph-brand-marquee 95s linear infinite;
   will-change: transform;
 }
 .ph-brand-family__viewport:hover .ph-brand-family__track,
-.ph-brand-family__viewport:focus-within .ph-brand-family__track { animation-play-state: paused; }
+.ph-brand-family__viewport:focus-within .ph-brand-family__track {
+  animation-duration: 105s;
+}
 .ph-brand-family__group {
   display: flex;
   flex: 0 0 auto;
@@ -579,18 +591,20 @@ onMounted(()=>{document.documentElement.dir=isRTL.value?'rtl':'ltr';document.doc
 }
 .ph-brand-family__item {
   display: flex;
-  flex: 0 0 174px;
-  width: 174px;
-  height: 112px;
+  flex: 0 0 210px;
+  width: 210px;
+  height: 138px;
   align-items: center;
   justify-content: center;
-  padding: 17px 20px;
+  padding: 14px 16px;
   box-sizing: border-box;
   background: #fff;
-  border: 1px solid rgba(16,62,50,.075);
-  border-radius: 16px;
-  box-shadow: 0 6px 24px rgba(14,50,41,.045);
-  transition: box-shadow .3s ease, transform .3s ease, border-color .3s ease;
+  border: 1px solid rgba(16, 62, 50, .09);
+  border-radius: 18px;
+  box-shadow: 0 8px 28px rgba(14, 50, 41, .07);
+  transition: box-shadow .3s ease,
+              transform .3s ease,
+              border-color .3s ease;
 }
 .ph-brand-family__item:hover {
   transform: translateY(-3px);
@@ -623,7 +637,13 @@ onMounted(()=>{document.documentElement.dir=isRTL.value?'rtl':'ltr';document.doc
   .ph-brand-family { padding: 52px 0 42px; }
   .ph-brand-family__heading { padding-bottom: 21px; }
   .ph-brand-family__group { gap: 11px; padding-right: 11px; }
-  .ph-brand-family__item { flex-basis: 138px; width: 138px; height: 94px; padding: 15px; border-radius: 13px; }
+.ph-brand-family__item {
+  flex-basis: 162px;
+  width: 162px;
+  height: 110px;
+  padding: 12px;
+  border-radius: 15px;
+}
   .ph-brand-family__track { animation-duration: 85s; }
   .ph-brand-family__viewport { -webkit-mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent); mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent); }
 }

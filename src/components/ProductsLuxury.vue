@@ -1,8 +1,10 @@
 <script setup>
-import { computed, ref, watch } from 'vue'
+import { computed, ref, watch, onMounted, onUnmounted } from 'vue'
 import { wellnessCategories } from '../wellnessCategories'
+import MedicationCategoryIcon from './MedicationCategoryIcon.vue'
+import ProductMenuArtIcon from './ProductMenuArtIcon.vue'
 import { useRoute, useRouter, RouterLink } from 'vue-router'
-import { Search, SlidersHorizontal, ChevronRight, ArrowUpRight, X, PackageCheck, ArrowRight, LayoutGrid } from 'lucide-vue-next'
+import { Search, SlidersHorizontal, ChevronRight, ArrowUpRight, X, PackageCheck, ArrowRight, LayoutGrid, ChevronLeft, ChevronDown, Droplets, SprayCan, FlaskConical, GlassWater, Pill, Candy, CircleDot, Heart, Sparkles, Dumbbell, Leaf, HandHeart, Boxes, Hexagon } from 'lucide-vue-next'
 
 
 const props = defineProps({
@@ -17,6 +19,48 @@ const term = ref('')
 const productType = ref('all')
 const sortBy = ref('featured')
 const mobileFilters = ref(false)
+
+// Four user-supplied hero images live under public/images/t1.webp ... t4.webp.
+const heroImages = [1, 2, 3, 4].map(n => `/images/t${n}.webp`)
+const heroIndex = ref(0)
+let heroTimer = null
+const nextHero = () => { heroIndex.value = (heroIndex.value + 1) % heroImages.length }
+const previousHero = () => { heroIndex.value = (heroIndex.value + heroImages.length - 1) % heroImages.length }
+function pauseHero() { if (heroTimer !== null) { clearInterval(heroTimer); heroTimer = null } }
+function playHero() {
+  pauseHero()
+  if (typeof window !== 'undefined' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    heroTimer = window.setInterval(nextHero, 5000)
+  }
+}
+function selectHero(index) { heroIndex.value = index; playHero() }
+onMounted(playHero)
+onUnmounted(pauseHero)
+
+// Design-only mapping; category IDs, names, filtering and products are unchanged.
+const categoryDecor = {
+  syrup: { icon: Droplets, tint: '#fff1e4', ink: '#ac7035' },
+  'drops-spray': { icon: SprayCan, tint: '#eaf5ff', ink: '#4081a8' },
+  'vials-sachets': { icon: FlaskConical, tint: '#f3edff', ink: '#8564b2' },
+  'effervescent-powders': { icon: GlassWater, tint: '#e4f7f1', ink: '#318977' },
+  tablets: { icon: Pill, tint: '#fff0f0', ink: '#be6473' },
+  lozenges: { icon: Candy, tint: '#fff0e4', ink: '#bf7a48' },
+  capsules: { icon: Pill, tint: '#eceeff', ink: '#6975b6' },
+  softgels: { icon: CircleDot, tint: '#faf0d9', ink: '#aa852d' },
+  'ointments-creams': { icon: HandHeart, tint: '#ffebf4', ink: '#ae668d' },
+  gummies: { icon: Heart, tint: '#ffe9e9', ink: '#c96a71' },
+  'honey-energetics': { icon: Hexagon, tint: '#fff0ce', ink: '#b28a36' },
+  'medical-cosmetics': { icon: Sparkles, tint: '#f0eaff', ink: '#9068be' },
+  'sports-nutrition': { icon: Dumbbell, tint: '#e7edf8', ink: '#526f9e' },
+}
+const categoryVisual = id => categoryDecor[id] || { icon: Leaf, tint: '#eaf4ef', ink: '#357b62' }
+// Reuse the same bespoke category illustrations used in the header mega-menu.
+const specialCategoryIcon = id => ({
+  'vials-sachets':'sachet', softgels:'softgel', gummies:'gummy', 'honey-energetics':'honey'
+}[id] || '')
+const medicationCategoryIcon = id => ({ tablets:'tablet', capsules:'capsule' }[id] || '')
+
+
 const activeCategory = computed(() => {
   const value = String(route.query.category || 'all')
   return productTypes.some(c => c.id === value) ? value : 'all'
@@ -76,7 +120,7 @@ const productTypeIds = {
     68,81,82,97,110,125
   ],
 
-  lozenges: [54,63,67,69],
+  lozenges: [54,63,67,69,267,268,269,270,271,272,273,274,275,276,277],
 
   capsules: [
     23,33,43,44,46,60,61,66,
@@ -144,6 +188,7 @@ const categoryOverrides = {
   63: 'lozenges',
   67: 'lozenges',
   69: 'lozenges',
+  ...Object.fromEntries(Array.from({ length: 11 }, (_, i) => [267 + i, 'lozenges'])),
   266: 'syrup',
   ...Object.fromEntries(Array.from({ length: 16 }, (_, i) => [250 + i, 'sports-nutrition'])),
 }
@@ -307,12 +352,11 @@ watch(() => route.query.category, () => { mobileFilters.value=false })
 
 <template>
   <div class="pc-page" :dir="lang==='ar'?'rtl':'ltr'">
-    <section
-      class="pc-hero pc-hero--image"
-      :style="{
-        backgroundImage: `linear-gradient(90deg, rgba(5, 31, 24, .84) 0%, rgba(5, 31, 24, .62) 55%, rgba(5, 31, 24, .34) 100%), url('${asset('/images/product1.jpeg')}')`
-      }"
-    >
+    <section class="pc-hero pc-hero--image pc-hero--carousel" @mouseenter="pauseHero" @mouseleave="playHero" @focusin="pauseHero" @focusout="playHero" aria-label="Product collections hero">
+      <div class="pc-hero-slides" aria-hidden="true">
+        <div v-for="(photo, index) in heroImages" :key="photo" class="pc-hero-slide" :class="{ 'is-active': heroIndex === index }" :style="{ backgroundImage: `url('${asset(photo)}')` }"></div>
+      </div>
+      <div class="pc-hero-shade" aria-hidden="true"></div>
       <div class="pc-container pc-hero-inner">
         <div class="pc-hero-text">
           <div class="pc-eyebrow"><span></span>{{ui.eyebrow}}</div>
@@ -334,10 +378,18 @@ watch(() => route.query.category, () => { mobileFilters.value=false })
           <small>THE NATURAL LIFE / EST. 2018</small>
         </div>
       </div>
+      <div class="pc-hero-controls">
+        <button type="button" class="pc-hero-control" :aria-label="lang==='ar'?'الصورة السابقة':lang==='tr'?'Önceki görsel':'Previous slide'" @click="previousHero();playHero()"><ChevronLeft :size="18" /></button>
+        <div class="pc-hero-dots" role="group" :aria-label="lang==='ar'?'اختيار الصورة':lang==='tr'?'Slayt seç':'Choose slide'">
+          <button v-for="(photo,index) in heroImages" :key="photo" type="button" class="pc-hero-dot" :class="{'is-active':heroIndex===index}" :aria-label="`Slide ${index+1}`" :aria-current="heroIndex===index ? 'true' : undefined" @click="selectHero(index)"></button>
+        </div>
+        <button type="button" class="pc-hero-control" :aria-label="lang==='ar'?'الصورة التالية':lang==='tr'?'Sonraki görsel':'Next slide'" @click="nextHero();playHero()"><ChevronRight :size="18" /></button>
+      </div>
     </section>
 
     <section class="pc-container pc-content">
       <div class="pc-toolbar">
+        <div class="pc-toolbar-badge"><Sparkles :size="15"/> PROHERB COLLECTIONS</div>
         <div class="pc-search"><Search :size="20"/><input v-model="term" :placeholder="ui.search" type="search" /></div>
 <select v-model="productType" class="pc-select" :aria-label="ui.filter">
   <option value="all">
@@ -355,18 +407,17 @@ watch(() => route.query.category, () => { mobileFilters.value=false })
         <select v-model="sortBy" class="pc-select" :aria-label="ui.sort">
           <option value="featured">{{ui.featured}}</option><option value="az">{{ui.az}}</option><option value="za">{{ui.za}}</option>
         </select>
-        <button type="button" class="pc-mobile-toggle" @click="mobileFilters=!mobileFilters"><SlidersHorizontal :size="18"/>{{ui.filter}}</button>
       </div>
 
       <div class="pc-layout">
-        <aside class="pc-sidebar" :class="{'pc-sidebar-open':mobileFilters}">
+        <aside class="pc-sidebar pc-categories-horizontal" aria-label="Product categories">
           <div class="pc-sidebar-title"><span>{{ui.browse}}</span><LayoutGrid :size="17"/></div>
           <button type="button" class="pc-category" :class="{'pc-category-active':activeCategory==='all'}" @click="chooseCategory('all')">
-            <span>{{ui.all}}</span><small>{{products.filter(p => ![22, 104, 151].includes(Number(p.id))).length}}</small>
+            <span class="pc-cat-main"><span class="pc-cat-icon pc-cat-icon--all"><LayoutGrid :size="22"/></span><span>{{ui.all}}</span></span><small>{{products.filter(p => ![22, 104, 151].includes(Number(p.id))).length}}</small>
           </button>
        
 <button
-  v-for="c in productTypes.filter(t => counts[t.id] > 0)"
+  v-for="c in productTypes"
   :key="c.id"
   type="button"
   class="pc-category"
@@ -375,12 +426,12 @@ watch(() => route.query.category, () => { mobileFilters.value=false })
   }"
   @click="chooseCategory(c.id)"
 >
-  <span>{{ c[lang] || c.en }}</span>
+  <span class="pc-cat-main"><span class="pc-cat-icon" :style="{'--pc-cat-tint':categoryVisual(c.id).tint,'--pc-cat-ink':categoryVisual(c.id).ink}"><ProductMenuArtIcon v-if="specialCategoryIcon(c.id)" :kind="specialCategoryIcon(c.id)" :size="26"/><MedicationCategoryIcon v-else-if="medicationCategoryIcon(c.id)" :kind="medicationCategoryIcon(c.id)" :size="25"/><component v-else :is="categoryVisual(c.id).icon" :size="23" :stroke-width="1.8"/></span><span>{{ c[lang] || c.en }}</span></span>
 
   <small>{{ counts[c.id] }}</small>
 </button>
 
-          <p class="pc-sidebar-note">{{ui.note}}</p>
+
         </aside>
 
         <div class="pc-results">
@@ -396,12 +447,12 @@ watch(() => route.query.category, () => { mobileFilters.value=false })
   }}
 </h2>
             </div>
-            <span class="pc-results-number">{{visible.length}} {{ui.results}}</span>
+            <span class="pc-results-number"><Boxes :size="16"/> {{visible.length}} {{ui.results}}</span>
           </div>
           <div v-if="visible.length" class="pc-group-collection">
             <section v-for="group in visibleGroups" :key="group.id" class="pc-product-group">
               <div v-if="group.label" class="pc-group-heading">
-                <h3>{{ group.label }}</h3>
+                <h3><span class="pc-group-dot"></span>{{ group.label }}</h3>
                 <span>{{ group.items.length }} {{ ui.results }}</span>
               </div>
               <div class="pc-grid">
@@ -536,6 +587,216 @@ watch(() => route.query.category, () => { mobileFilters.value=false })
     padding-left: 24px;
     padding-right: 24px;
   }
+}
+
+
+/* 2026 PROHERB products redesign. Aesthetic only: no grouping/filter logic changed. */
+.pc-page { --pc-moss:#143f34; --pc-sand:#f8f6f0; background:linear-gradient(180deg,#fff 0,#fafbf7 580px,#f6f8f4 100%); }
+.pc-page .pc-hero--carousel { min-height:clamp(430px,45vw,575px); position:relative; overflow:hidden; background:#183a31; isolation:isolate; }
+.pc-hero-slides,.pc-hero-shade { position:absolute;inset:0; pointer-events:none; }
+.pc-hero-slides { z-index:0; }
+.pc-hero-slide { position:absolute;inset:0; opacity:0; transform:scale(1.045); background-position:center;background-size:cover; background-repeat:no-repeat; transition:opacity 1.05s ease,transform 6.5s ease; }
+.pc-hero-slide.is-active { opacity:1;transform:scale(1); }
+.pc-hero-shade { z-index:1; background:linear-gradient(90deg,rgba(7,30,25,.84),rgba(7,30,25,.61) 47%,rgba(7,30,25,.26)); }
+.pc-page[dir="rtl"] .pc-hero-shade { background:linear-gradient(270deg,rgba(7,30,25,.85),rgba(7,30,25,.61) 47%,rgba(7,30,25,.26)); }
+.pc-page .pc-hero--carousel .pc-hero-inner { position:relative;z-index:2;min-height:inherit;display:flex;align-items:center; }
+.pc-page .pc-hero--carousel .pc-hero-text { max-width:760px; padding-top:75px;padding-bottom:100px; }
+.pc-page .pc-hero--carousel h1 { max-width:850px; font-size:clamp(38px,4.5vw,67px);line-height:1.09;letter-spacing:-.035em; }
+.pc-page .pc-hero--carousel .pc-hero-text > p { font-size:clamp(14px,1.3vw,17px);max-width:575px;line-height:1.75; }
+.pc-hero-controls { position:absolute;z-index:4;bottom:25px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:11px;padding:7px 10px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.28);border-radius:99px;backdrop-filter:blur(14px); }
+.pc-hero-control { height:31px;width:31px;border:0;border-radius:50%;color:white;display:grid;place-items:center;background:rgba(255,255,255,.16);cursor:pointer;transition:background .2s,transform .2s; }
+.pc-hero-control:hover,.pc-hero-control:focus-visible {background:rgba(255,255,255,.36);transform:scale(1.05)}
+.pc-hero-dots {display:flex;align-items:center;gap:7px;}
+.pc-hero-dot {width:8px;height:8px;border:0;border-radius:9px;background:rgba(255,255,255,.48);padding:0;cursor:pointer;transition:width .3s,background .3s;}
+.pc-hero-dot.is-active {width:27px;background:#f2d4a0;}
+.pc-page .pc-content { padding-top:39px; padding-bottom:90px; }
+.pc-page .pc-toolbar { position:relative;display:flex;align-items:center;gap:12px; flex-wrap:wrap; padding:27px 22px 20px; margin-bottom:28px; background:#fff; border-radius:22px;border:1px solid #e7ece6;box-shadow:0 13px 40px rgba(20,60,45,.055); }
+.pc-toolbar-badge {display:flex;align-items:center;gap:7px;flex-basis:100%;font-weight:800;font-size:10px;letter-spacing:.16em;color:#b28850;margin-bottom:5px;}
+.pc-page .pc-search { background:#f8faf8;border:1px solid #e1e9e2;border-radius:12px;transition:border-color .25s,box-shadow .25s; }
+.pc-page .pc-search:focus-within {border-color:#a4bfaf;box-shadow:0 0 0 3px rgba(90,150,110,.10)}
+.pc-page .pc-select { background-color:#f8faf8;border:1px solid #e1e9e2;border-radius:12px; }
+.pc-page .pc-layout { align-items:start;gap:28px; }
+.pc-page .pc-sidebar { background:linear-gradient(150deg,#fff 0%,#fcfdfb 100%);border:1px solid #e3ebe4;border-radius:21px;box-shadow:0 12px 32px rgba(25,58,41,.055);overflow:hidden;padding:15px; }
+.pc-page .pc-sidebar-title { display:flex;align-items:center;justify-content:space-between;padding:16px 11px 19px;margin:0 0 9px;color:#204b3d;font-weight:800; }
+.pc-page .pc-category { min-height:51px;display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;border-radius:13px;border:1px solid transparent;margin:3px 0;padding:7px 10px;background:transparent;color:#35584b;text-align:start;transition:background .22s,border-color .22s,transform .22s,box-shadow .22s; }
+.pc-page .pc-category:hover { background:#f5f8f4;border-color:#e4eae1;transform:translateX(3px); }
+.pc-page[dir="rtl"] .pc-category:hover { transform:translateX(-3px); }
+.pc-page .pc-category.pc-category-active {background:linear-gradient(100deg,#eff6ed,#f8f7ee);border-color:#bfd5c3;box-shadow:0 5px 12px rgba(32,79,48,.055);color:#174736;font-weight:800;}
+.pc-cat-main {display:flex;align-items:center;gap:11px;min-width:0;line-height:1.35;}
+.pc-cat-main>span:last-child {min-width:0;}
+.pc-cat-icon {width:34px;height:34px;flex:0 0 34px;border-radius:11px;display:grid;place-items:center;background:var(--pc-cat-tint);color:var(--pc-cat-ink);}
+.pc-cat-icon--all {--pc-cat-tint:#e7f3e9;--pc-cat-ink:#357a5e;}
+.pc-page .pc-category small {flex:0 0 auto;padding:4px 7px;border-radius:8px;background:#f0f4ef;color:#729080;font-size:10px;font-variant-numeric:tabular-nums;}
+.pc-page .pc-category-active small {background:white;color:#347052;}
+.pc-page .pc-sidebar-note { margin:17px 8px 8px; padding-top:14px;border-top:1px solid #e8ede8;font-size:10px;line-height:1.7;color:#82918a; }
+.pc-page .pc-results-head { padding:10px 0 22px;margin:0;display:flex;align-items:end;gap:16px;justify-content:space-between; }
+.pc-page .pc-results-head h2 { font-size:clamp(28px,3vw,40px);line-height:1.1;color:#153d31;letter-spacing:-.025em; }
+.pc-page .pc-results-number { display:inline-flex;align-items:center;gap:7px;padding:9px 12px;background:#eaf3eb;color:#37664b;border-radius:99px;font-size:11px;white-space:nowrap; }
+.pc-page .pc-group-collection { gap:46px; }
+.pc-page .pc-group-heading { align-items:center;border:0;margin:0 0 19px;padding:0 0 13px;border-bottom:1px solid #e0e9e0; }
+.pc-page .pc-group-heading h3 {display:flex;gap:9px;align-items:center;font-size:clamp(20px,2vw,27px);color:#1b4a3c;}
+.pc-group-dot {height:9px;width:9px;border-radius:50%;background:#d8ae75;box-shadow:0 0 0 5px #f5eada;flex:none;}
+.pc-page .pc-grid {gap:18px;}
+.pc-page .pc-card {position:relative;border:1px solid #e7ede7;background:#fff;border-radius:21px;overflow:hidden;box-shadow:0 6px 24px rgba(22,61,44,.045);transition:transform .32s ease,box-shadow .32s ease,border-color .32s ease;}
+.pc-page .pc-card:hover {transform:translateY(-6px);box-shadow:0 20px 42px rgba(23,59,42,.12);border-color:#d1dfd1;}
+.pc-page .pc-card-media {position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(circle at 50% 40%,#fff 5%,#f8faf7 72%,#f0f5ef 100%);}
+.pc-page .pc-card-media::after {content:"";position:absolute;inset:auto 18% 9% 18%;height:12px;border-radius:50%;background:rgba(32,52,35,.055);filter:blur(11px);pointer-events:none;}
+.pc-page .pc-card-media img {position:relative;z-index:1;object-fit:contain;transition:transform .45s ease,filter .35s;filter:drop-shadow(0 9px 11px rgba(28,55,38,.09));}
+.pc-page .pc-card:hover .pc-card-media img {transform:scale(1.055) translateY(-3px);}
+.pc-card-collection {position:absolute;z-index:3;left:13px;top:13px;padding:6px 9px;background:rgba(255,255,255,.91);border:1px solid #e8ede4;border-radius:99px;color:#a78859;letter-spacing:.08em;font-size:8px;font-weight:800;}
+.pc-page[dir="rtl"] .pc-card-collection {left:auto;right:13px;}
+.pc-page .pc-card-arrow {z-index:3;background:#fff;color:#375c49;box-shadow:0 4px 12px #173f2919;}
+.pc-page .pc-card-info {padding:18px 19px 16px;}
+.pc-page .pc-brand {font-size:10px;font-weight:800;letter-spacing:.08em;color:#ae8a55;}
+.pc-page .pc-card-info h3 {font-size:clamp(15px,1.6vw,19px);line-height:1.36;color:#234638;}
+.pc-page .pc-spec {color:#839087;font-size:12px;}
+.pc-page .pc-card-footer {border-top:1px solid #edf0eb;margin-top:15px;padding-top:13px;}
+.pc-page .pc-card-footer>span {color:#648171;font-size:10px;}
+.pc-page .pc-card-footer button {background:#174a39;color:white;border-radius:12px;transition:background .25s,transform .25s;}
+.pc-page .pc-card-footer button:hover {background:#b38c55;transform:translateX(2px);}
+@media (max-width:900px) {
+  .pc-page .pc-layout {gap:16px;}
+  .pc-page .pc-toolbar {padding:19px 15px 16px;border-radius:16px;}
+  .pc-page .pc-sidebar {border-radius:16px;}
+}
+@media (max-width:700px) {
+  .pc-page .pc-hero--carousel {min-height:440px;}
+  .pc-page .pc-hero--carousel .pc-hero-text {padding-top:66px;padding-bottom:105px;}
+  .pc-hero-slide {background-position:center;}
+  .pc-hero-shade {background:linear-gradient(90deg,rgba(7,30,25,.84),rgba(7,30,25,.57));}
+  .pc-hero-controls {bottom:18px;}
+  .pc-page .pc-content {padding-top:24px;}
+  .pc-page .pc-grid {gap:11px;}
+  .pc-card-collection {font-size:7px;padding:5px 7px;}
+  .pc-page .pc-card-info {padding:13px 12px;}
+  .pc-page .pc-results-head {align-items:start;flex-direction:column;gap:12px;}
+}
+@media (prefers-reduced-motion:reduce) {
+  .pc-hero-slide,.pc-page .pc-card,.pc-page .pc-card-media img,.pc-page .pc-category {transition:none!important;}
+}
+
+
+/* Refined full-width category gallery: all existing category IDs remain unchanged. */
+.pc-page .pc-layout {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 34px;
+  width: 100%;
+}
+.pc-page .pc-categories-horizontal {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  position: static !important;
+  transform: none !important;
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 23px !important;
+  background: #fff;
+  border: 1px solid #e7eae3;
+  border-radius: 24px;
+  box-shadow: 0 10px 34px rgba(20,54,38,.05);
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0,1fr));
+  gap: 11px;
+}
+.pc-page .pc-categories-horizontal .pc-sidebar-title {
+  grid-column: 1 / -1;
+  margin: 0 0 3px;
+  padding: 0 2px 13px;
+  border-bottom: 1px solid #edf0e9;
+  font-size: 17px;
+}
+.pc-page .pc-categories-horizontal .pc-category {
+  width: 100%;
+  min-width: 0;
+  min-height: 79px;
+  margin: 0;
+  padding: 12px 12px;
+  gap: 9px;
+  border: 1px solid #e8eee8;
+  border-radius: 16px;
+  background: #fafcf9;
+  font-size: 12px;
+  text-align: start;
+  box-shadow: none;
+  transition: transform .22s ease,box-shadow .22s ease,border-color .22s ease,background .22s ease;
+}
+.pc-page .pc-categories-horizontal .pc-category:hover {
+  transform: translateY(-3px) !important;
+  background: #fff;
+  border-color: #b5d3bc;
+  box-shadow: 0 9px 18px rgba(19,64,38,.075);
+}
+.pc-page .pc-categories-horizontal .pc-category.pc-category-active {
+  background: #edf7ef;
+  border-color: #81b395;
+  box-shadow: inset 0 0 0 1px #b8d8c3;
+}
+.pc-page .pc-categories-horizontal .pc-cat-main { flex:1; min-width:0; gap:10px; font-weight:750; }
+.pc-page .pc-categories-horizontal .pc-cat-icon {
+  flex: 0 0 47px;
+  width: 47px;
+  height: 47px;
+  border-radius: 13px;
+  background: var(--pc-cat-tint);
+  color: var(--pc-cat-ink);
+}
+.pc-page .pc-categories-horizontal .pc-category small {
+  margin: 0;
+  align-self: flex-start;
+  background: #f0f2ef;
+}
+.pc-page .pc-results { width:100% !important; min-width:0; max-width:none !important; }
+
+/* Some source product files contain an opaque white backdrop.
+   Use a consistent white photo stage rather than an off-white gradient,
+   so those baked-in white rectangles do not stand out. */
+.pc-page .pc-card { background:#fff; }
+.pc-page .pc-card-media {
+  background: #fff !important;
+  border-bottom: 1px solid #f0f2ef;
+  isolation: isolate;
+  overflow: hidden;
+}
+.pc-page .pc-card-media::before,
+.pc-page .pc-card-media::after { display: none !important; }
+.pc-page .pc-card-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  object-position: center;
+  box-sizing: border-box;
+  padding: 19px;
+  background: #fff;
+  filter: none !important;
+  mix-blend-mode: normal;
+}
+.pc-page .pc-card:hover .pc-card-media img { transform: scale(1.035); }
+.pc-page .pc-card-collection { display:none; }
+.pc-page .pc-card-arrow { top:13px; right:13px; }
+.pc-page[dir="rtl"] .pc-card-arrow { right:auto; left:13px; }
+
+@media (max-width: 1100px) {
+ .pc-page .pc-categories-horizontal {grid-template-columns:repeat(3,minmax(0,1fr));}
+}
+@media (max-width: 760px) {
+ .pc-page .pc-categories-horizontal {grid-template-columns:repeat(2,minmax(0,1fr)); padding:15px !important; gap:9px;}
+ .pc-page .pc-categories-horizontal .pc-category {min-height:76px;padding:9px; font-size:11px;}
+ .pc-page .pc-categories-horizontal .pc-cat-icon {width:40px;height:40px;flex-basis:40px;}
+ .pc-page .pc-categories-horizontal .pc-cat-main {gap:7px;}
+ .pc-page .pc-categories-horizontal .pc-sidebar-title {font-size:15px;}
+ .pc-page .pc-card-media img {padding:12px;}
+}
+@media (max-width: 390px) {
+ .pc-page .pc-categories-horizontal .pc-category {font-size:10px;padding:7px;}
+ .pc-page .pc-categories-horizontal .pc-cat-icon {width:34px;height:34px;flex-basis:34px;}
 }
 
 </style>
